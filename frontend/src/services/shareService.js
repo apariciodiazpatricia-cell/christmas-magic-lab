@@ -10,7 +10,7 @@ export async function shareExperience() {
   const url = window.location.href
   const payload = {
     title: 'Christmas Magic Lab — Feliz Navidad',
-    text: 'Hay cosas que no se pueden programar… pero sí agradecer.',
+    text: 'Este año cumplí un sueño… y no lo hice sola.',
     url,
   }
 

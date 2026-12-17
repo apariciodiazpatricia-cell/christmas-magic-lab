@@ -21,12 +21,14 @@ export const loading = {
 
 export const intro = {
   kicker: 'Christmas Magic Lab',
-  phraseTop: 'Hay cosas que no se pueden programar…',
-  phraseBottom: 'pero sí agradecer',
+  phraseTop: 'Este año cumplí un sueño…',
+  phraseBottom: 'y no lo hice sola',
   subtitle:
-    'Una esfera de cristal, un poco de código y muchas ganas de dar las gracias.',
+    'He metido en esta esfera de cristal todo lo que no me cabía en un mensaje.',
   cta: 'Descubrir la magia',
   hint: 'Arrastra para girar · Pellizca para acercarte · Toca para agitar',
+  // Small annotation: visitors should know the finale changes every time.
+  note: 'Cada visita trae un deseo navideño distinto: ábrela otra vez y descúbrelo.',
 }
 
 export const hud = {
@@ -134,6 +136,7 @@ export const finale = {
     'Para todos los que habéis alegrado este año un poquito más.',
   ],
   signature: 'Con cariño, Patri',
+  postscript: 'P. D. Cada vez que abras el enlace, el deseo será distinto.',
   share: 'Copiar enlace',
   restart: 'Volver a empezar',
   explore: 'Seguir explorando',

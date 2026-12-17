@@ -58,7 +58,7 @@ npm run format:check # Prettier check (CI)
 
 1. **Loading** — cinematic gate with a rotating festive status line.
 2. **Intro** — glowing particles, aurora sky and the phrase
-   «Hay cosas que no se pueden programar… pero sí agradecer».
+   «Este año cumplí un sueño… y no lo hice sola».
 3. **Explore** — drag to orbit, pinch/wheel to zoom, tap the five hidden
    secrets (star, gifts, terminal, git constellation, code brackets) for
    toasts, shake the globe for a heavier storm, toggle snow / auto-rotate /
@@ -72,12 +72,12 @@ npm run format:check # Prettier check (CI)
 
 Every visit shows something different (38 messages in total):
 
-| Where              | Pool                     |
-| ------------------ | ------------------------ |
-| Loading status     | 8 festive phrases        |
-| Final wish         | 14 New-Year/Christmas wishes |
-| Final dedication   | 8 universal thank-you lines |
-| Explore greetings  | 8 seasonal toasts        |
+| Where             | Pool                         |
+| ----------------- | ---------------------------- |
+| Loading status    | 8 festive phrases            |
+| Final wish        | 14 New-Year/Christmas wishes |
+| Final dedication  | 8 universal thank-you lines  |
+| Explore greetings | 8 seasonal toasts            |
 
 The dedication is intentionally universal — the greeting can be sent to
 anyone, with no personal or organizational references baked in.

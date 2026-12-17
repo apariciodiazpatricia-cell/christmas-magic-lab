@@ -72,6 +72,10 @@ export function IntroOverlay({ onStart }) {
           </ActionButton>
         </motion.div>
 
+        <motion.p className="xmas-intro__note" variants={item}>
+          {intro.note}
+        </motion.p>
+
         <motion.p className="xmas-intro__hint" variants={item}>
           {intro.hint}
         </motion.p>

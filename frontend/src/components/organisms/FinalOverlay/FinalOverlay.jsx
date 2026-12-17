@@ -135,6 +135,10 @@ export function FinalOverlay({ onRestart, onExplore }) {
           {finale.signature}
         </motion.p>
 
+        <motion.p className="xmas-final__postscript" variants={item}>
+          {finale.postscript}
+        </motion.p>
+
         <motion.div className="xmas-final__actions" variants={item}>
           <ActionButton
             onClick={handleShare}
