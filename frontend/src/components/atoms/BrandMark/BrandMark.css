@@ -1,0 +1,45 @@
+.xmas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.xmas-brand__gem {
+  display: inline-flex;
+  color: var(--xmas-gold);
+  filter: drop-shadow(0 0 8px rgba(255, 209, 102, 0.55));
+}
+
+.xmas-brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.xmas-brand__name {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--xmas-snow-dim);
+  white-space: nowrap;
+}
+
+.xmas-brand__name span {
+  color: var(--xmas-champagne);
+}
+
+.xmas-brand__tag {
+  margin: 0;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--xmas-snow-faint);
+}
+
+.xmas-brand--large .xmas-brand__name {
+  font-size: clamp(0.86rem, 2.4vw, 1.05rem);
+  letter-spacing: 0.42em;
+}

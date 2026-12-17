@@ -8,7 +8,9 @@ server.listen(config.port, () => {
   console.log(
     `[backend] Christmas Magic Lab API listening on http://localhost:${config.port}`,
   )
-  console.log(`[backend] Health check: http://localhost:${config.port}/api/health`)
+  console.log(
+    `[backend] Health check: http://localhost:${config.port}/api/health`,
+  )
 })
 
 // Graceful shutdown so restarts never leave the port half-open.

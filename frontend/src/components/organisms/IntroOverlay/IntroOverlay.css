@@ -1,0 +1,94 @@
+.xmas-intro {
+  justify-content: center;
+}
+
+.xmas-intro__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(16px, 2.6vh, 26px);
+  width: min(660px, 100%);
+}
+
+.xmas-intro__phrase {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  margin: 0;
+  font-size: clamp(2.4rem, 7.4vw, 4.6rem);
+  color: var(--xmas-snow);
+  text-wrap: balance;
+  /* On portrait layouts the phrase overlaps the globe: keep it crisp. */
+  text-shadow: 0 6px 34px rgba(4, 6, 14, 0.55);
+}
+
+.xmas-intro__line--accent {
+  font-style: italic;
+  background: linear-gradient(100deg, #ffe7c2 0%, #ffd166 55%, #ffcf7d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.xmas-intro__subtitle {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(0.94rem, 2.2vw, 1.06rem);
+  line-height: 1.7;
+  color: var(--xmas-snow-dim);
+  text-wrap: balance;
+  text-shadow: 0 1px 14px rgba(4, 6, 14, 0.55);
+}
+
+.xmas-intro__actions {
+  margin-top: clamp(4px, 1.6vh, 14px);
+}
+
+.xmas-intro__hint {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--xmas-snow-faint);
+}
+
+/* On wide screens the copy sits beside the globe (reference layout). */
+@media (min-width: 900px) {
+  .xmas-intro {
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: clamp(40px, 6vw, 96px);
+    padding-right: clamp(40px, 42vw, 640px);
+  }
+
+  .xmas-intro__content {
+    align-items: flex-start;
+    text-align: left;
+    width: min(560px, 100%);
+  }
+
+  .xmas-intro__phrase {
+    font-size: clamp(3rem, 5.4vw, 5rem);
+  }
+
+  .xmas-ornament {
+    width: min(280px, 80%);
+  }
+
+  .xmas-ornament::before {
+    background: linear-gradient(90deg, rgba(255, 217, 160, 0.55), transparent);
+  }
+}
+
+/* Portrait phones: copy anchored low, globe stays visible above. */
+@media (max-width: 899px) {
+  .xmas-intro {
+    justify-content: flex-end;
+    padding-bottom: max(48px, env(safe-area-inset-bottom));
+  }
+
+  .xmas-intro__phrase {
+    font-size: clamp(2.1rem, 9.6vw, 3.2rem);
+  }
+}

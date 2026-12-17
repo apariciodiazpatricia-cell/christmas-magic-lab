@@ -1,0 +1,54 @@
+.xmas-toasts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(112px + env(safe-area-inset-bottom));
+  z-index: var(--xmas-z-toast);
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.xmas-toasts__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.xmas-toast {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 217, 160, 0.22);
+  background: rgba(6, 11, 24, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--xmas-shadow-soft);
+}
+
+.xmas-toast__kicker {
+  margin: 0 0 4px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--xmas-gold);
+}
+
+.xmas-toast__text {
+  margin: 0;
+  font-family: var(--xmas-font-display);
+  font-size: clamp(1rem, 2.6vw, 1.14rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--xmas-snow);
+}
+
+@media (max-width: 640px) {
+  .xmas-toasts {
+    bottom: calc(150px + env(safe-area-inset-bottom));
+  }
+}

@@ -1,0 +1,104 @@
+.xmas-final {
+  overflow: hidden;
+}
+
+.xmas-final__dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.xmas-final__mote {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--xmas-champagne);
+  box-shadow: 0 0 10px rgba(255, 217, 160, 0.9);
+  opacity: 0;
+  animation: xmas-mote-drift linear infinite;
+}
+
+.xmas-final__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.6vh, 24px);
+  width: min(860px, 100%);
+  margin: auto;
+  text-align: center;
+}
+
+.xmas-final__title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.22em;
+  margin: 0;
+  font-size: clamp(3.4rem, 12vw, 8rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--xmas-snow);
+  text-shadow: 0 10px 60px rgba(4, 6, 14, 0.8);
+}
+
+.xmas-final__word--accent {
+  font-style: italic;
+  text-transform: none;
+  background: linear-gradient(105deg, #fff3dd 0%, #ffd166 52%, #ffcf7d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 34px rgba(255, 209, 102, 0.35));
+}
+
+.xmas-final__wish {
+  margin: 0;
+  max-width: 56ch;
+  font-size: clamp(1rem, 2.6vw, 1.24rem);
+  line-height: 1.7;
+  color: var(--xmas-snow-dim);
+  text-wrap: balance;
+}
+
+.xmas-final__dedication {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(0.76rem, 1.8vw, 0.86rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.9;
+  color: var(--xmas-snow-faint);
+}
+
+.xmas-final__signature {
+  margin: clamp(4px, 1.6vh, 12px) 0 0;
+  font-family: var(--xmas-font-display);
+  font-size: clamp(1.7rem, 4.6vw, 2.6rem);
+  font-style: italic;
+  color: var(--xmas-champagne);
+}
+
+.xmas-final__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(6px, 2vh, 18px);
+}
+
+@keyframes xmas-mote-drift {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.6);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-58px) scale(1.1);
+  }
+}

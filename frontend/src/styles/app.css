@@ -1,0 +1,113 @@
+/* ------------------------------------------------------------------
+   App shell: canvas layer + shared overlay scaffolding
+   ------------------------------------------------------------------ */
+
+.xmas-app {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.xmas-app__canvas {
+  position: fixed;
+  inset: 0;
+  z-index: var(--xmas-z-canvas);
+}
+
+.xmas-app__canvas canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* Shared full-screen layer used by every phase overlay. */
+.xmas-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--xmas-z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 64px);
+  padding-top: max(clamp(20px, 5vw, 64px), env(safe-area-inset-top));
+  padding-bottom: max(clamp(20px, 5vw, 64px), env(safe-area-inset-bottom));
+}
+
+/* Click-through layer: pointer events only on the interactive children. */
+.xmas-overlay--passive {
+  pointer-events: none;
+}
+
+.xmas-overlay--passive > * {
+  pointer-events: auto;
+}
+
+.xmas-overlay__scrim {
+  background:
+    radial-gradient(
+      1100px 700px at 50% 120%,
+      rgba(4, 6, 14, 0.55),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 6, 14, 0.82) 0%,
+      rgba(4, 6, 14, 0.68) 55%,
+      rgba(4, 6, 14, 0.9) 100%
+    );
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  overflow-y: auto;
+}
+
+/* Shared kicker (small letterspaced eyebrow text). */
+.xmas-kicker {
+  margin: 0;
+  font-size: clamp(0.66rem, 1.4vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--xmas-champagne);
+  /* Keeps the gold readable when the copy floats over the snow globe. */
+  text-shadow: 0 1px 12px rgba(4, 6, 14, 0.65);
+}
+
+/* Shared serif display style. */
+.xmas-display {
+  font-family: var(--xmas-font-display);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+
+/* Thin golden rule with a diamond, used as a section ornament. */
+.xmas-ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(320px, 70%);
+  color: var(--xmas-champagne);
+}
+
+.xmas-ornament::before,
+.xmas-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 217, 160, 0.55),
+    transparent
+  );
+}
+
+.xmas-ornament__gem {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--xmas-gold);
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.8);
+}

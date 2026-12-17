@@ -1,0 +1,136 @@
+/* ------------------------------------------------------------------
+   Christmas Magic Lab — design tokens & base styles
+   Fonts are bundled locally (fontsource): no runtime CDNs.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Palette */
+  --xmas-ink: #04060e;
+  --xmas-midnight: #070d1c;
+  --xmas-horizon: #0a1224;
+  --xmas-snow: #f4f7fb;
+  --xmas-snow-dim: rgba(244, 247, 251, 0.64);
+  --xmas-snow-faint: rgba(244, 247, 251, 0.38);
+  --xmas-champagne: #ffd9a0;
+  --xmas-gold: #ffd166;
+  --xmas-emerald: #0e7a5f;
+  --xmas-emerald-glow: #00b894;
+  --xmas-blue: #4a90e2;
+  --xmas-coral: #ff6b6b;
+  --xmas-lavender: #a78bfa;
+
+  /* Typography */
+  --xmas-font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --xmas-font-ui:
+    'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Surfaces */
+  --xmas-glass-bg: rgba(8, 15, 31, 0.62);
+  --xmas-glass-border: rgba(255, 217, 160, 0.16);
+  --xmas-glass-highlight: rgba(255, 255, 255, 0.06);
+  --xmas-shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.5);
+
+  /* Shape & motion */
+  --xmas-radius-pill: 999px;
+  --xmas-radius-card: 26px;
+  --xmas-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --xmas-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layer scale */
+  --xmas-z-canvas: 0;
+  --xmas-z-hud: 10;
+  --xmas-z-toast: 30;
+  --xmas-z-overlay: 40;
+  --xmas-z-loader: 60;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  font-family: var(--xmas-font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--xmas-snow);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Aurora backdrop visible while the WebGL canvas boots. */
+  background:
+    radial-gradient(
+      1200px 720px at 78% 16%,
+      rgba(23, 66, 128, 0.38),
+      transparent 62%
+    ),
+    radial-gradient(
+      950px 640px at 12% 82%,
+      rgba(14, 122, 95, 0.24),
+      transparent 66%
+    ),
+    radial-gradient(
+      760px 520px at 52% 112%,
+      rgba(255, 217, 160, 0.1),
+      transparent 60%
+    ),
+    var(--xmas-ink);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--xmas-champagne);
+}
+
+::selection {
+  background: rgba(255, 209, 102, 0.32);
+  color: var(--xmas-snow);
+}
+
+:focus-visible {
+  outline: 2px solid var(--xmas-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Visually hidden, still announced by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect the reduced-motion preference for CSS-driven animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
