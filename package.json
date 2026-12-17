@@ -1,0 +1,31 @@
+{
+  "name": "christmas-3d-experience",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Christmas Magic Lab — interactive 3D Christmas greeting (frontend + backend monorepo)",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev:frontend",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:backend": "npm run dev -w backend",
+    "build": "npm run build --workspaces --if-present",
+    "preview": "npm run preview -w frontend",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"frontend/src/**/*.{js,jsx,css}\" \"frontend/*.{js,html,json}\" \"backend/src/**/*.js\" \"backend/*.{js,json}\" \"*.{js,json,md}\" \".prettierrc.json\"",
+    "format:check": "prettier --check \"frontend/src/**/*.{js,jsx,css}\" \"frontend/*.{js,html,json}\" \"backend/src/**/*.js\" \"backend/*.{js,json}\" \"*.{js,json,md}\" \".prettierrc.json\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.9.10"
+  }
+}
