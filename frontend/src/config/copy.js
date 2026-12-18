@@ -40,6 +40,7 @@ export const hud = {
     snow: 'Nieve',
     rotate: 'Girar',
     glow: 'Brillo',
+    music: 'Música',
     message: 'Leer mensaje',
   },
   labels: {

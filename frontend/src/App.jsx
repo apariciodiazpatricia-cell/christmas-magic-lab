@@ -16,6 +16,7 @@ import {
 import { useDeviceShake } from './hooks/useDeviceShake'
 import { experienceActions, useExperience } from './state/experienceStore'
 import { triggerStorm } from './state/effectsBus'
+import { musicService } from './services/musicService'
 import { hud } from './config/copy'
 
 /**
@@ -35,11 +36,23 @@ export default function App() {
     () => experienceActions.finishLoading(),
     [],
   )
-  const handleStart = useCallback(
-    () => experienceActions.setPhase('explore'),
-    [],
-  )
+  const handleStart = useCallback(() => {
+    // Start the music on this user gesture (autoplay policy requires it).
+    experienceActions.setMusicEnabled(true)
+    musicService.play()
+    experienceActions.setPhase('explore')
+  }, [])
   const handleShake = useCallback(() => triggerStorm(1.1), [])
+
+  const handleToggleMusic = useCallback(() => {
+    const next = !musicService.isEnabled()
+    if (next) {
+      musicService.play()
+    } else {
+      musicService.stop()
+    }
+    experienceActions.setMusicEnabled(next)
+  }, [])
 
   const { permission, requestPermission } = useDeviceShake(handleShake)
 
@@ -96,6 +109,7 @@ export default function App() {
               onReadMessage={() => experienceActions.setPhase('message')}
               motionPermission={permission}
               onRequestMotion={handleRequestMotion}
+              onToggleMusic={handleToggleMusic}
             />
           ) : null}
         </AnimatePresence>

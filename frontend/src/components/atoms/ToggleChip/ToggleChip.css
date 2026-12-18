@@ -1,4 +1,4 @@
-.xmas-chip {
+﻿.xmas-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -13,37 +13,36 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--xmas-snow-faint);
+  cursor: pointer;
   transition:
     border-color 0.25s var(--xmas-ease-soft),
     color 0.25s var(--xmas-ease-soft),
     background-color 0.25s var(--xmas-ease-soft),
-    transform 0.25s var(--xmas-ease-out);
-}
-
-.xmas-chip:hover {
-  transform: translateY(-1px);
-  border-color: rgba(244, 247, 251, 0.3);
-  color: var(--xmas-snow-dim);
+    transform 0.25s var(--xmas-ease-out),
+    box-shadow 0.25s var(--xmas-ease-soft);
 }
 
 .xmas-chip__icon {
   display: inline-flex;
 }
 
+/* Status dot: the main ON/OFF indicator (avoids a "pressed button" look). */
 .xmas-chip__dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(244, 247, 251, 0.24);
+  background: rgba(244, 247, 251, 0.22);
+  box-shadow: none;
   transition:
     background-color 0.25s var(--xmas-ease-soft),
     box-shadow 0.25s var(--xmas-ease-soft);
 }
 
+/* ON: lit dot + warm border. Background stays glassy (not "pushed in"). */
 .xmas-chip--active {
-  color: var(--xmas-snow);
-  border-color: rgba(255, 217, 160, 0.42);
-  background: rgba(10, 18, 36, 0.68);
+  color: var(--xmas-snow-dim);
+  border-color: rgba(255, 217, 160, 0.38);
+  background: rgba(8, 15, 31, 0.55);
 }
 
 .xmas-chip--active .xmas-chip__dot {
@@ -51,15 +50,27 @@
   box-shadow: 0 0 10px rgba(255, 209, 102, 0.9);
 }
 
-.xmas-chip--action {
-  color: var(--xmas-champagne);
-  border-color: rgba(255, 217, 160, 0.4);
+/* Hover only on real pointers — prevents "stuck pressed" on touch. */
+@media (hover: hover) and (pointer: fine) {
+  .xmas-chip:hover {
+    transform: translateY(-1px);
+    border-color: rgba(244, 247, 251, 0.3);
+    color: var(--xmas-snow-dim);
+  }
+
+  .xmas-chip--active:hover {
+    border-color: rgba(255, 217, 160, 0.6);
+    color: var(--xmas-snow);
+  }
 }
 
-.xmas-chip--action:hover {
-  background: rgba(255, 217, 160, 0.12);
-  border-color: rgba(255, 217, 160, 0.7);
-  color: var(--xmas-snow);
+.xmas-chip:active {
+  transform: translateY(0);
+}
+
+.xmas-chip:focus-visible {
+  outline: 2px solid rgba(255, 217, 160, 0.75);
+  outline-offset: 3px;
 }
 
 @media (max-width: 640px) {

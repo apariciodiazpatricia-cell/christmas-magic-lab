@@ -27,6 +27,8 @@ let state = {
     // Respect the reduced-motion preference out of the box.
     autoRotate: !prefersReducedMotion,
     glow: true,
+    // Music starts only after the first user gesture (autoplay policy).
+    music: false,
   },
   contextLost: false,
 }
@@ -95,8 +97,20 @@ export const experienceActions = {
     }))
   },
 
+  setMusicEnabled(music) {
+    setState((current) => ({
+      toggles: { ...current.toggles, music },
+    }))
+  },
+
   resetExperience() {
-    setState({ phase: 'intro', discovered: [], toasts: [] })
+    // Keep the user's music preference across restarts.
+    setState((current) => ({
+      phase: 'intro',
+      discovered: [],
+      toasts: [],
+      toggles: { ...current.toggles },
+    }))
   },
 
   setContextLost(contextLost) {

@@ -69,6 +69,13 @@ const glyphs = {
       <path d="M14.9 9.1l-1.7 4.1-4.1 1.7 1.7-4.1z" />
     </>
   ),
+  music: (
+    <>
+      <path d="M9 18V5l10-2v13" />
+      <circle cx="7" cy="18" r="2" />
+      <circle cx="17" cy="16" r="2" />
+    </>
+  ),
 }
 
 export function Icon({ name, size = 18, className }) {

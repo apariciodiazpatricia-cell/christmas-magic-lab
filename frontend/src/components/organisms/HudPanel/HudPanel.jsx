@@ -31,6 +31,7 @@ export function HudPanel({
   onReadMessage,
   motionPermission,
   onRequestMotion,
+  onToggleMusic,
 }) {
   const { discovered, toggles } = useExperience()
   const total = secrets.length
@@ -120,6 +121,12 @@ export function HudPanel({
             label={hud.actions.glow}
             active={toggles.glow}
             onClick={() => experienceActions.toggleEffect('glow')}
+          />
+          <ToggleChip
+            icon={<Icon name="music" size={15} />}
+            label={hud.actions.music}
+            active={toggles.music}
+            onClick={onToggleMusic}
           />
 
           <button

@@ -101,12 +101,6 @@
     background-color 0.25s var(--xmas-ease-soft);
 }
 
-.xmas-hud__action:hover {
-  transform: translateY(-1px);
-  color: var(--xmas-snow);
-  border-color: rgba(244, 247, 251, 0.32);
-}
-
 .xmas-hud__action:active {
   transform: translateY(1px);
 }
@@ -117,11 +111,26 @@
   background: rgba(255, 217, 160, 0.08);
 }
 
-.xmas-hud__message:hover {
-  background: rgba(255, 217, 160, 0.16);
-  border-color: rgba(255, 217, 160, 0.8);
-  color: var(--xmas-snow);
-  transform: translateY(-1px);
+/* Hover only on real pointers — prevents "stuck pressed" on touch. */
+@media (hover: hover) and (pointer: fine) {
+  .xmas-hud__action:hover {
+    transform: translateY(-1px);
+    color: var(--xmas-snow);
+    border-color: rgba(244, 247, 251, 0.32);
+  }
+
+  .xmas-hud__message:hover {
+    background: rgba(255, 217, 160, 0.16);
+    border-color: rgba(255, 217, 160, 0.8);
+    color: var(--xmas-snow);
+    transform: translateY(-1px);
+  }
+}
+
+.xmas-hud__action:focus-visible,
+.xmas-hud__message:focus-visible {
+  outline: 2px solid rgba(255, 217, 160, 0.75);
+  outline-offset: 3px;
 }
 
 /* All five secrets found: gently invite to read the message. */
