@@ -19,11 +19,11 @@ export const intro = {
   phraseTop: 'Este año cumplí un sueño…',
   phraseBottom: 'y no lo hice sola',
   subtitle:
-    'He metido en esta esfera de cristal todo lo que no me cabía en un mensaje.',
+    '«Donde las palabras se quedan sin espacio, el código hace magia y la Navidad crea universos».',
   cta: 'Descubrir la magia',
   hint: 'Arrastra para girar · Pellizca para acercarte · Toca para agitar',
   soundNote: 'Activa el sonido del móvil para escuchar la música.',
-  note: 'Cada visita trae un deseo navideño distinto: ábrela otra vez y descúbrelo.',
+  note: '✨ Un universo compilado especialmente para ti.',
 }
 
 export const hud = {
