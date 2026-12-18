@@ -1,16 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Christmas Magic Lab">
   <defs>
-    <radialGradient id="g" cx="50%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#0d1b33" />
-      <stop offset="100%" stop-color="#04060e" />
+    <radialGradient id="globe" cx="38%" cy="32%" r="62%">
+      <stop offset="0%" stop-color="#1a2f52" />
+      <stop offset="55%" stop-color="#0d1b33" />
+      <stop offset="100%" stop-color="#060c1a" />
     </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe7c2" />
+      <stop offset="100%" stop-color="#d4a853" />
+    </linearGradient>
+    <clipPath id="clip">
+      <circle cx="32" cy="27" r="16.5" />
+    </clipPath>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#04060e" />
-  <circle cx="32" cy="28" r="17" fill="url(#g)" stroke="#FFD166" stroke-width="1.6" opacity="0.9" />
-  <path
-    d="M32 17.5l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L32 31.3l-5.4 2.9 1.2-6.1-4.5-4.2 6.1-.8z"
-    fill="#FFD166"
-  />
-  <path d="M24 46h16l2.5 8h-21z" fill="#0B1220" stroke="#1d2b45" stroke-width="1.2" />
-  <rect x="22" y="53" width="20" height="3" rx="1.5" fill="#FFD166" opacity="0.75" />
+
+  <!-- background -->
+  <rect width="64" height="64" rx="16" fill="#04060e" />
+
+  <!-- soft golden aura -->
+  <circle cx="32" cy="27" r="22" fill="url(#glow)" />
+
+  <!-- globe -->
+  <circle cx="32" cy="27" r="17.5" fill="url(#globe)" />
+  <g clip-path="url(#clip)">
+    <!-- snow ground -->
+    <ellipse cx="32" cy="41" rx="18" ry="6" fill="#dbe7f7" opacity="0.92" />
+    <ellipse cx="32" cy="39.5" rx="14" ry="4" fill="#eef4fb" opacity="0.55" />
+
+    <!-- tree -->
+    <polygon points="32,15 26.5,28 37.5,28" fill="#1f7a55" />
+    <polygon points="32,19.5 25.2,33 38.8,33" fill="#196247" />
+    <polygon points="32,24.5 24,38 40,38" fill="#124d38" />
+    <rect x="30.2" y="37.5" width="3.6" height="4" rx="0.6" fill="#6b4a2d" />
+
+    <!-- star -->
+    <path d="M32 11.2l1.25 2.7 2.95.38-2.18 2.05.58 2.92L32 17.8l-2.6 1.45.58-2.92-2.18-2.05 2.95-.38z" fill="#ffd166" />
+    <circle cx="32" cy="15.2" r="3.2" fill="#ffd166" opacity="0.18" />
+
+    <!-- tiny lights -->
+    <circle cx="29.5" cy="26.5" r="0.8" fill="#ffd166" />
+    <circle cx="34.2" cy="29.5" r="0.8" fill="#ffe7c2" />
+    <circle cx="30.2" cy="33" r="0.8" fill="#ffd166" />
+    <circle cx="35" cy="35.2" r="0.7" fill="#ffe7c2" />
+    <circle cx="28.5" cy="35.8" r="0.7" fill="#ffd166" />
+
+    <!-- snowflakes -->
+    <circle cx="22.5" cy="18" r="0.7" fill="#fff" opacity="0.75" />
+    <circle cx="41" cy="21" r="0.6" fill="#fff" opacity="0.65" />
+    <circle cx="25" cy="32" r="0.55" fill="#fff" opacity="0.55" />
+    <circle cx="39.5" cy="30" r="0.7" fill="#fff" opacity="0.6" />
+    <circle cx="36" cy="16.5" r="0.5" fill="#fff" opacity="0.7" />
+  </g>
+
+  <!-- glass rim + highlight -->
+  <circle cx="32" cy="27" r="17.5" fill="none" stroke="#9fc0ff" stroke-width="0.8" opacity="0.35" />
+  <circle cx="32" cy="27" r="16.8" fill="none" stroke="#ffd166" stroke-width="0.9" opacity="0.55" />
+  <path d="M21 18.5c2.2-4.5 6.5-7 11-7.2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.55" />
+  <path d="M42.5 33c-1.2 2.4-3 4.2-5.2 5.4" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.25" />
+
+  <!-- base -->
+  <path d="M22 45.5h20l3 7.5H19z" fill="#121c30" stroke="#2a3650" stroke-width="1" stroke-linejoin="round" />
+  <rect x="19.5" y="52.5" width="25" height="3.5" rx="1.8" fill="url(#gold)" />
+  <rect x="24.5" y="45.5" width="15" height="1.8" rx="0.9" fill="#ffd166" opacity="0.45" />
 </svg>
