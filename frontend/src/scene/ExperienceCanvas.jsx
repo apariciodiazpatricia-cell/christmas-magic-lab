@@ -15,6 +15,7 @@ import EnvironmentStudio from './EnvironmentStudio'
 import SkyDome from './SkyDome'
 import FloorStage from './FloorStage'
 import SnowGlobe from './globe/SnowGlobe'
+import SantaSleigh from './globe/SantaSleigh'
 import Snowfall from './particles/Snowfall'
 import MagicDust from './particles/MagicDust'
 import SparkBurst from './particles/SparkBurst'
@@ -122,6 +123,12 @@ export default function ExperienceCanvas({
           reducedMotion={reducedMotion}
           snowActive={toggles.snow}
           active={phase !== 'loading'}
+        />
+
+        {/* A playful Santa sleigh circles the globe when snow is turned off. */}
+        <SantaSleigh
+          active={!toggles.snow && phase !== 'loading' && phase !== 'intro'}
+          reducedMotion={reducedMotion}
         />
 
         <Snowfall
