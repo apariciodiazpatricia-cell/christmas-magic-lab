@@ -1,0 +1,215 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Christmas Magic Lab banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111f" />
+      <stop offset="45%" stop-color="#0d1f3a" />
+      <stop offset="100%" stop-color="#091a16" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="50%" r="35%">
+      <stop offset="0%" stop-color="#ff3d6a" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ff3d6a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="75%" cy="45%" r="35%">
+      <stop offset="0%" stop-color="#39d98a" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#39d98a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow3" cx="50%" cy="35%" r="30%">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0" />
+    </radialGradient>
+    <filter id="neonRed" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="neonGold" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="neonGreen" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
+    <style>
+      .title { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 8px; }
+      .sub { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: 10px; }
+      .tag { font-family: Arial, Helvetica, sans-serif; font-weight: 400; letter-spacing: 5px; }
+
+      @keyframes flickerOn {
+        0% { opacity: 0; filter: url(#soft); }
+        8% { opacity: 0.15; }
+        10% { opacity: 0.02; }
+        18% { opacity: 0.7; }
+        20% { opacity: 0.2; }
+        30% { opacity: 1; }
+        100% { opacity: 1; }
+      }
+      @keyframes glowPulse {
+        0%,100% { opacity: 0.75; }
+        50% { opacity: 1; }
+      }
+      @keyframes twinkle {
+        0%,100% { opacity: 0.2; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.2); }
+      }
+      @keyframes snow {
+        0% { transform: translateY(-20px) translateX(0px); opacity: 0; }
+        10% { opacity: 0.8; }
+        100% { transform: translateY(440px) translateX(30px); opacity: 0; }
+      }
+      @keyframes float {
+        0%,100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+      }
+
+      .l1 { animation: flickerOn 2.2s ease forwards 0.2s; opacity: 0; }
+      .l2 { animation: flickerOn 2.2s ease forwards 0.7s; opacity: 0; }
+      .l3 { animation: flickerOn 2.2s ease forwards 1.2s; opacity: 0; }
+      .l4 { animation: flickerOn 2.2s ease forwards 1.8s; opacity: 0; }
+      .pulse { animation: glowPulse 3s ease-in-out infinite 2.5s; }
+      .star { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+      .star2 { transform-box: fill-box; transform-origin: center; animation: twinkle 3.1s ease-in-out infinite 0.7s; }
+      .star3 { transform-box: fill-box; transform-origin: center; animation: twinkle 2s ease-in-out infinite 1.3s; }
+      .snow1 { animation: snow 8s linear infinite; }
+      .snow2 { animation: snow 10s linear infinite 2s; }
+      .snow3 { animation: snow 7s linear infinite 4s; }
+      .snow4 { animation: snow 9s linear infinite 1s; }
+      .snow5 { animation: snow 11s linear infinite 3s; }
+      .snow6 { animation: snow 8.5s linear infinite 5s; }
+      .floaty { animation: float 5s ease-in-out infinite; }
+      .floaty2 { animation: float 6s ease-in-out infinite 1s; }
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="420" fill="url(#bg)" />
+  <rect width="1200" height="420" fill="url(#glow1)" />
+  <rect width="1200" height="420" fill="url(#glow2)" />
+  <rect width="1200" height="420" fill="url(#glow3)" />
+
+  <!-- decorative stars -->
+  <g fill="#fff7d6">
+    <circle class="star" cx="80" cy="70" r="2.5" />
+    <circle class="star2" cx="180" cy="130" r="1.8" />
+    <circle class="star3" cx="1050" cy="80" r="2.5" />
+    <circle class="star" cx="1120" cy="160" r="1.8" />
+    <circle class="star2" cx="960" cy="320" r="2" />
+    <circle class="star3" cx="240" cy="330" r="2" />
+    <circle class="star" cx="600" cy="55" r="1.5" />
+    <circle class="star2" cx="430" cy="350" r="1.8" />
+    <circle class="star3" cx="760" cy="360" r="1.5" />
+    <circle class="star" cx="150" cy="260" r="1.4" />
+    <circle class="star2" cx="890" cy="110" r="1.4" />
+  </g>
+
+  <!-- colorful hanging lights -->
+  <g class="floaty">
+    <line x1="0" y1="18" x2="1200" y2="18" stroke="#2a3f5f" stroke-width="2" />
+    <line x1="100" y1="18" x2="100" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <line x1="220" y1="18" x2="220" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <line x1="340" y1="18" x2="340" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <line x1="460" y1="18" x2="460" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <line x1="580" y1="18" x2="580" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <line x1="700" y1="18" x2="700" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <line x1="820" y1="18" x2="820" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <line x1="940" y1="18" x2="940" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <line x1="1060" y1="18" x2="1060" y2="42" stroke="#2a3f5f" stroke-width="1.5" />
+    <ellipse cx="100" cy="50" rx="8" ry="11" fill="#ff4d6d" opacity="0.9" />
+    <ellipse cx="100" cy="50" rx="8" ry="11" fill="#ff4d6d" filter="url(#soft)" />
+    <ellipse cx="220" cy="50" rx="8" ry="11" fill="#ffd166" />
+    <ellipse cx="220" cy="50" rx="8" ry="11" fill="#ffd166" filter="url(#soft)" />
+    <ellipse cx="340" cy="50" rx="8" ry="11" fill="#39d98a" />
+    <ellipse cx="340" cy="50" rx="8" ry="11" fill="#39d98a" filter="url(#soft)" />
+    <ellipse cx="460" cy="50" rx="8" ry="11" fill="#6ecbff" />
+    <ellipse cx="460" cy="50" rx="8" ry="11" fill="#6ecbff" filter="url(#soft)" />
+    <ellipse cx="580" cy="50" rx="8" ry="11" fill="#ff4d6d" />
+    <ellipse cx="580" cy="50" rx="8" ry="11" fill="#ff4d6d" filter="url(#soft)" />
+    <ellipse cx="700" cy="50" rx="8" ry="11" fill="#ffd166" />
+    <ellipse cx="700" cy="50" rx="8" ry="11" fill="#ffd166" filter="url(#soft)" />
+    <ellipse cx="820" cy="50" rx="8" ry="11" fill="#39d98a" />
+    <ellipse cx="820" cy="50" rx="8" ry="11" fill="#39d98a" filter="url(#soft)" />
+    <ellipse cx="940" cy="50" rx="8" ry="11" fill="#6ecbff" />
+    <ellipse cx="940" cy="50" rx="8" ry="11" fill="#6ecbff" filter="url(#soft)" />
+    <ellipse cx="1060" cy="50" rx="8" ry="11" fill="#ff4d6d" />
+    <ellipse cx="1060" cy="50" rx="8" ry="11" fill="#ff4d6d" filter="url(#soft)" />
+  </g>
+
+  <!-- snow -->
+  <g fill="#ffffff">
+    <circle class="snow1" cx="120" cy="0" r="3" />
+    <circle class="snow2" cx="300" cy="-40" r="2.2" />
+    <circle class="snow3" cx="520" cy="-20" r="2.8" />
+    <circle class="snow4" cx="740" cy="-60" r="2" />
+    <circle class="snow5" cx="920" cy="-30" r="3.2" />
+    <circle class="snow6" cx="1100" cy="-50" r="2.4" />
+    <circle class="snow2" cx="60" cy="-80" r="1.8" />
+    <circle class="snow4" cx="640" cy="-90" r="1.8" />
+    <circle class="snow1" cx="860" cy="-70" r="1.6" />
+  </g>
+
+  <!-- neon title -->
+  <g class="pulse">
+    <text class="title l1" x="600" y="185" text-anchor="middle" font-size="92" fill="none" stroke="#ff5a7a" stroke-width="2.5" filter="url(#neonRed)">CHRISTMAS</text>
+    <text class="title l1" x="600" y="185" text-anchor="middle" font-size="92" fill="#fff0f3">CHRISTMAS</text>
+
+    <text class="sub l2" x="600" y="270" text-anchor="middle" font-size="72" fill="none" stroke="#55e6a0" stroke-width="2.2" filter="url(#neonGreen)">MAGIC LAB</text>
+    <text class="sub l2" x="600" y="270" text-anchor="middle" font-size="72" fill="#effff8">MAGIC LAB</text>
+  </g>
+
+  <!-- subtitle -->
+  <text class="tag l3" x="600" y="330" text-anchor="middle" font-size="20" fill="#ffd166" filter="url(#neonGold)">INTERACTIVE 3D SNOW GLOBE EXPERIENCE</text>
+
+  <!-- ornaments -->
+  <g class="l4">
+    <g class="floaty2" transform="translate(110,285)">
+      <line x1="0" y1="-40" x2="0" y2="-10" stroke="#8aa0b8" stroke-width="1.5"/>
+      <circle cx="0" cy="15" r="28" fill="#c62828" />
+      <circle cx="0" cy="15" r="28" fill="none" stroke="#ff8a8a" stroke-width="1.5" opacity="0.6"/>
+      <rect x="-7" y="-18" width="14" height="10" rx="2" fill="#ffd166"/>
+      <path d="M-28 15 Q0 38 28 15" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.6"/>
+      <ellipse cx="-9" cy="5" rx="5" ry="7" fill="#fff" opacity="0.2"/>
+    </g>
+    <g class="floaty" transform="translate(1085,275)">
+      <line x1="0" y1="-40" x2="0" y2="-10" stroke="#8aa0b8" stroke-width="1.5"/>
+      <circle cx="0" cy="15" r="28" fill="#1f8f63" />
+      <circle cx="0" cy="15" r="28" fill="none" stroke="#8ff0c8" stroke-width="1.5" opacity="0.6"/>
+      <rect x="-7" y="-18" width="14" height="10" rx="2" fill="#ffd166"/>
+      <path d="M-28 15 Q0 38 28 15" fill="none" stroke="#ffd166" stroke-width="2" opacity="0.6"/>
+      <ellipse cx="-9" cy="5" rx="5" ry="7" fill="#fff" opacity="0.2"/>
+    </g>
+    <!-- small gifts -->
+    <g transform="translate(1015,365)">
+      <rect x="0" y="0" width="46" height="34" rx="4" fill="#ff4d6d"/>
+      <rect x="20" y="0" width="6" height="34" fill="#ffd166"/>
+      <rect x="0" y="14" width="46" height="6" fill="#ffd166"/>
+      <path d="M23 0 C23 -14 38 -10 23 0 C23 -10 8 -14 23 0" fill="#ffd166"/>
+    </g>
+    <g transform="translate(140,365)">
+      <rect x="0" y="0" width="40" height="30" rx="4" fill="#39d98a"/>
+      <rect x="17" y="0" width="6" height="30" fill="#ffe7c2"/>
+      <rect x="0" y="12" width="40" height="6" fill="#ffe7c2"/>
+      <path d="M20 0 C20 -12 33 -9 20 0 C20 -9 7 -12 20 0" fill="#ffe7c2"/>
+    </g>
+  </g>
+
+  <!-- bottom sparkle line -->
+  <rect x="250" y="392" width="700" height="2" rx="1" fill="url(#glow3)" opacity="0.8" />
+  <text class="tag" x="600" y="382" text-anchor="middle" font-size="11" fill="#9fb3d4" opacity="0.75">A little magic, a little code, and a lot of heart</text>
+</svg>
