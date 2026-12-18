@@ -6,7 +6,7 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
   const rootRef = useRef(null)
   const sleighRef = useRef(null)
   const appearRef = useRef(0)
-  const angleRef = useRef(0)
+  const angleRef = useRef(Math.PI / 2)
 
   const sleighGifts = useMemo(
     () => [
@@ -92,16 +92,15 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
     if (!active && t <= 0.01) return
 
     const speed = reducedMotion ? 0.18 : 0.45
-    angleRef.current += delta * speed
+    angleRef.current -= delta * speed
     const angle = angleRef.current
     const radius = 2.55
     const y = 1.95 + Math.sin(angle * 1.6) * 0.08
     sleigh.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius)
 
-    const ahead = angle + 0.12
+    const ahead = angle - 0.12
     const aheadY = 1.95 + Math.sin(ahead * 1.6) * 0.08
     sleigh.lookAt(Math.cos(ahead) * radius, aheadY, Math.sin(ahead) * radius)
-
     sleigh.rotateY(-Math.PI / 2)
   })
 
@@ -201,13 +200,21 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
 
         <mesh position={[0.12, 0.42, 0]} castShadow>
           <coneGeometry args={[0.24, 0.42, 16]} />
-          <meshStandardMaterial color="#d94141" roughness={0.55} />
+          <meshStandardMaterial color="#e43b3b" roughness={0.55} />
         </mesh>
-        <mesh position={[0.12, 0.32, 0]}>
+        <mesh position={[0.12, 0.24, 0]}>
+          <cylinderGeometry args={[0.24, 0.27, 0.05, 16]} />
+          <meshStandardMaterial color="#fff8f2" roughness={0.9} />
+        </mesh>
+        <mesh position={[0.12, 0.6, 0]}>
+          <torusGeometry args={[0.1, 0.04, 10, 18]} />
+          <meshStandardMaterial color="#fff8f2" roughness={0.9} />
+        </mesh>
+        <mesh position={[0.12, 0.34, 0]}>
           <cylinderGeometry args={[0.2, 0.23, 0.07, 16]} />
           <meshStandardMaterial color="#2a1a12" roughness={0.7} />
         </mesh>
-        <mesh position={[0.12, 0.32, 0.22]}>
+        <mesh position={[0.12, 0.34, 0.22]}>
           <boxGeometry args={[0.08, 0.07, 0.02]} />
           <meshStandardMaterial
             color="#ffd166"
@@ -216,40 +223,60 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
           />
         </mesh>
         <mesh position={[0.12, 0.7, 0]} castShadow>
-          <sphereGeometry args={[0.14, 16, 16]} />
-          <meshStandardMaterial color="#f2c9a5" roughness={0.6} />
+          <sphereGeometry args={[0.145, 16, 16]} />
+          <meshStandardMaterial color="#f6d7bf" roughness={0.55} />
         </mesh>
-        <mesh position={[0.14, 0.62, 0.1]}>
-          <sphereGeometry args={[0.1, 14, 14]} />
-          <meshStandardMaterial color="#f5f1ea" roughness={0.9} />
+        <mesh position={[0.12, 0.6, 0.07]}>
+          <sphereGeometry args={[0.13, 14, 14]} />
+          <meshStandardMaterial color="#fff8f2" roughness={0.95} />
         </mesh>
-        <mesh position={[0.14, 0.56, 0.06]}>
-          <sphereGeometry args={[0.08, 12, 12]} />
-          <meshStandardMaterial color="#f5f1ea" roughness={0.9} />
+        <mesh position={[0.12, 0.52, 0.04]}>
+          <sphereGeometry args={[0.1, 12, 12]} />
+          <meshStandardMaterial color="#fff8f2" roughness={0.95} />
         </mesh>
-        <mesh position={[0.16, 0.73, 0.13]}>
-          <sphereGeometry args={[0.015, 8, 8]} />
+        <mesh position={[0.12, 0.66, 0.13]}>
+          <boxGeometry args={[0.12, 0.04, 0.04]} />
+          <meshStandardMaterial color="#fff8f2" roughness={0.95} />
+        </mesh>
+        <mesh position={[0.16, 0.73, 0.125]}>
+          <sphereGeometry args={[0.018, 8, 8]} />
           <meshStandardMaterial color="#2a1a12" />
         </mesh>
-        <mesh position={[0.08, 0.73, 0.13]}>
-          <sphereGeometry args={[0.015, 8, 8]} />
+        <mesh position={[0.08, 0.73, 0.125]}>
+          <sphereGeometry args={[0.018, 8, 8]} />
           <meshStandardMaterial color="#2a1a12" />
         </mesh>
-        <mesh position={[0.12, 0.69, 0.145]}>
-          <sphereGeometry args={[0.025, 10, 10]} />
-          <meshStandardMaterial color="#e8a89a" roughness={0.6} />
+        <mesh position={[0.17, 0.76, 0.11]}>
+          <boxGeometry args={[0.04, 0.012, 0.02]} />
+          <meshStandardMaterial color="#f2eee8" roughness={0.9} />
         </mesh>
-        <mesh position={[0.12, 0.86, -0.02]} rotation={[0.15, 0, 0]}>
-          <coneGeometry args={[0.12, 0.32, 16]} />
-          <meshStandardMaterial color="#d94141" roughness={0.55} />
+        <mesh position={[0.07, 0.76, 0.11]}>
+          <boxGeometry args={[0.04, 0.012, 0.02]} />
+          <meshStandardMaterial color="#f2eee8" roughness={0.9} />
         </mesh>
-        <mesh position={[0.12, 0.78, 0]}>
-          <torusGeometry args={[0.11, 0.045, 10, 18]} />
-          <meshStandardMaterial color="#f5f1ea" roughness={0.9} />
+        <mesh position={[0.12, 0.69, 0.15]}>
+          <sphereGeometry args={[0.028, 10, 10]} />
+          <meshStandardMaterial color="#e89b96" roughness={0.5} />
         </mesh>
-        <mesh position={[0.12, 1.02, -0.08]}>
-          <sphereGeometry args={[0.05, 12, 12]} />
-          <meshStandardMaterial color="#f5f1ea" roughness={0.9} />
+        <mesh position={[0.17, 0.68, 0.12]}>
+          <sphereGeometry args={[0.024, 10, 10]} />
+          <meshStandardMaterial color="#f2b8b2" roughness={0.6} />
+        </mesh>
+        <mesh position={[0.07, 0.68, 0.12]}>
+          <sphereGeometry args={[0.024, 10, 10]} />
+          <meshStandardMaterial color="#f2b8b2" roughness={0.6} />
+        </mesh>
+        <mesh position={[0.12, 0.88, -0.01]} rotation={[0.18, 0, 0]}>
+          <coneGeometry args={[0.14, 0.36, 16]} />
+          <meshStandardMaterial color="#e43b3b" roughness={0.5} />
+        </mesh>
+        <mesh position={[0.12, 0.78, 0.01]}>
+          <torusGeometry args={[0.13, 0.05, 10, 20]} />
+          <meshStandardMaterial color="#fff8f2" roughness={0.9} />
+        </mesh>
+        <mesh position={[0.12, 1.05, -0.08]}>
+          <sphereGeometry args={[0.055, 12, 12]} />
+          <meshStandardMaterial color="#fff8f2" roughness={0.9} />
         </mesh>
         <mesh position={[0.34, 0.5, 0.08]} rotation={[0.4, 0.2, -0.9]}>
           <capsuleGeometry args={[0.05, 0.22, 6, 10]} />
