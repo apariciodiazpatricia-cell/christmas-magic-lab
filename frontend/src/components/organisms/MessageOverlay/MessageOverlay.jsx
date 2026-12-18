@@ -64,6 +64,10 @@ export function MessageOverlay({ onFinish, onBack }) {
           — {message.signature}
         </motion.p>
 
+        <motion.p className="xmas-message__hint" variants={item}>
+          {message.hint}
+        </motion.p>
+
         <motion.div className="xmas-message__actions" variants={item}>
           <ActionButton
             onClick={onFinish}

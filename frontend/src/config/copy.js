@@ -29,7 +29,6 @@ export const intro = {
 
 export const hud = {
   counterLabel: 'Secretos',
-  messageHint: 'Pulsa «Leer mensaje» para ver tu felicitación',
   counterOf: (found, total) => `${found} / ${total}`,
   actions: {
     shake: 'Agitar la bola',
@@ -98,6 +97,7 @@ export const message = {
   signature: 'Patri',
   cta: 'Feliz Navidad',
   back: 'Volver a la esfera',
+  hint: 'Pulsa «Feliz Navidad» para ver tu felicitación',
 }
 
 export const finale = {

@@ -73,6 +73,15 @@
   color: var(--xmas-champagne);
 }
 
+.xmas-message__hint {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 231, 194, 0.9);
+  text-shadow: 0 1px 10px rgba(4, 6, 14, 0.5);
+}
+
 .xmas-message__actions {
   display: flex;
   flex-wrap: wrap;

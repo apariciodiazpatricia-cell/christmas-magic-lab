@@ -74,10 +74,6 @@ export function HudPanel({
       </p>
 
       <footer className="xmas-hud__bottom">
-        <p className="xmas-hud__message-hint">
-          <span className="xmas-hud__message-hint-dot" aria-hidden="true" />
-          {hud.messageHint}
-        </p>
         <div
           className="xmas-hud__actions"
           role="group"
