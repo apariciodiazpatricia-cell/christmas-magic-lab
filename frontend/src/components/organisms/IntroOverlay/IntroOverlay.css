@@ -76,6 +76,15 @@
   text-shadow: 0 2px 14px rgba(4, 6, 14, 0.7);
 }
 
+.xmas-intro__creator {
+  margin: 2px 0 0;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 247, 251, 0.42);
+  text-shadow: 0 1px 10px rgba(4, 6, 14, 0.5);
+}
+
 @media (min-width: 900px) {
   .xmas-intro {
     justify-content: center;

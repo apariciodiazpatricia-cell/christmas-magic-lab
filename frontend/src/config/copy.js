@@ -24,10 +24,12 @@ export const intro = {
   hint: 'Arrastra para girar · Pellizca para acercarte · Toca para agitar',
   soundNote: 'Activa el sonido del móvil para escuchar la música.',
   note: '✨ Un universo compilado especialmente para ti.',
+  creator: 'Creado por Patricia Aparicio Díaz',
 }
 
 export const hud = {
   counterLabel: 'Secretos',
+  messageHint: 'Pulsa «Leer mensaje» para ver tu felicitación',
   counterOf: (found, total) => `${found} / ${total}`,
   actions: {
     shake: 'Agitar la bola',
