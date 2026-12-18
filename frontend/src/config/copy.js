@@ -22,7 +22,7 @@ export const intro = {
     'He metido en esta esfera de cristal todo lo que no me cabía en un mensaje.',
   cta: 'Descubrir la magia',
   hint: 'Arrastra para girar · Pellizca para acercarte · Toca para agitar',
-
+  soundNote: 'Activa el sonido del móvil para escuchar la música.',
   note: 'Cada visita trae un deseo navideño distinto: ábrela otra vez y descúbrelo.',
 }
 

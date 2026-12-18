@@ -66,6 +66,7 @@ export function IntroOverlay({ onStart }) {
           <ActionButton onClick={onStart} icon={<Icon name="glow" size={16} />}>
             {intro.cta}
           </ActionButton>
+          <p className="xmas-intro__sound-note">{intro.soundNote}</p>
         </motion.div>
 
         <motion.p className="xmas-intro__note" variants={item}>
