@@ -1,0 +1,89 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" role="img" aria-label="Feliz Navidad">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08101e" />
+      <stop offset="50%" stop-color="#10233f" />
+      <stop offset="100%" stop-color="#0a1c18" />
+    </linearGradient>
+    <filter id="goldGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="b2" />
+      <feMerge>
+        <feMergeNode in="b1" />
+        <feMergeNode in="b2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
+    <style>
+      .name { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 6px; }
+      .sign { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+      .small { font-family: Arial, Helvetica, sans-serif; letter-spacing: 4px; }
+      @keyframes glow {
+        0%,100% { opacity: 0.78; }
+        50% { opacity: 1; }
+      }
+      @keyframes twinkle {
+        0%,100% { opacity: 0.15; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.3); }
+      }
+      @keyframes drift {
+        0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+        15% { opacity: 0.75; }
+        100% { transform: translateY(230px) translateX(25px); opacity: 0; }
+      }
+      @keyframes rise {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      .g { animation: glow 3s ease-in-out infinite; }
+      .star { transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out infinite; }
+      .star2 { transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite 0.8s; }
+      .star3 { transform-box: fill-box; transform-origin: center; animation: twinkle 2.1s ease-in-out infinite 1.4s; }
+      .s1 { animation: drift 7s linear infinite; }
+      .s2 { animation: drift 9s linear infinite 1.5s; }
+      .s3 { animation: drift 8s linear infinite 3s; }
+      .s4 { animation: drift 10s linear infinite 0.5s; }
+      .s5 { animation: drift 7.5s linear infinite 4s; }
+      .rise { animation: rise 1.8s ease forwards; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="220" rx="0" fill="url(#bg)" />
+
+  <g fill="#fff8dc">
+    <circle class="star" cx="70" cy="45" r="2.2" />
+    <circle class="star2" cx="180" cy="160" r="1.8" />
+    <circle class="star3" cx="320" cy="60" r="1.5" />
+    <circle class="star" cx="880" cy="55" r="2" />
+    <circle class="star2" cx="1030" cy="150" r="2.2" />
+    <circle class="star3" cx="1130" cy="70" r="1.6" />
+    <circle class="star" cx="560" cy="28" r="1.4" />
+    <circle class="star2" cx="700" cy="185" r="1.5" />
+  </g>
+
+  <g fill="#ffffff">
+    <circle class="s1" cx="120" cy="0" r="2.4" />
+    <circle class="s2" cx="340" cy="-20" r="1.8" />
+    <circle class="s3" cx="620" cy="-10" r="2.6" />
+    <circle class="s4" cx="860" cy="-30" r="2" />
+    <circle class="s5" cx="1080" cy="-15" r="2.2" />
+  </g>
+
+  <g class="g">
+    <text class="name" x="600" y="92" text-anchor="middle" font-size="58" fill="none" stroke="#ffd166" stroke-width="1.8" filter="url(#goldGlow)">FELIZ NAVIDAD</text>
+    <text class="name" x="600" y="92" text-anchor="middle" font-size="58" fill="#fff8ec">FELIZ NAVIDAD</text>
+  </g>
+
+  <text class="sign" x="600" y="138" text-anchor="middle" font-size="28" fill="#ffd9a8">Hecho con cariño, magia y un poquito de código por Patri</text>
+
+  <g fill="none" stroke="#ffd166" stroke-width="1" opacity="0.6">
+    <line x1="350" y1="165" x2="540" y2="165" />
+    <line x1="660" y1="165" x2="850" y2="165" />
+  </g>
+  <path d="M600 157 l6 8 -6 8 -6 -8z" fill="#ffd166" opacity="0.9" />
+
+  <text class="small" x="600" y="196" text-anchor="middle" font-size="11" fill="#9fb3d4" opacity="0.8">QUE CADA VISITA ENCIENDA UN DESEO NUEVO</text>
+</svg>

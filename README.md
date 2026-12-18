@@ -196,4 +196,13 @@ El corazón del proyecto es que **cada visita se siente distinta**. Los textos s
 
 ## Licencia
 
-Proyecto personal creado con cariño. Úsalo como inspiración y comparte la magia. 🎄
+Proyecto personal creado con cariño por **Patri** (Patricia Aparicio Díaz).
+
+Este proyecto nace como un regalo: una forma de dar las gracias y compartir un poquito de magia con quien llegue hasta aquí.  
+Si te inspira, si te saca una sonrisa o si te hace querer crear algo bonito, entonces ya ha cumplido su misión.
+
+<div align="center">
+
+![Feliz Navidad](docs/footer.svg)
+
+</div>
