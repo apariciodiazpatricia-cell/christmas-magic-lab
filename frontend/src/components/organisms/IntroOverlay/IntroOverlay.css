@@ -36,9 +36,9 @@
   max-width: 46ch;
   font-size: clamp(0.94rem, 2.2vw, 1.06rem);
   line-height: 1.7;
-  color: var(--xmas-snow-dim);
+  color: rgba(244, 247, 251, 0.84);
   text-wrap: balance;
-  text-shadow: 0 1px 14px rgba(4, 6, 14, 0.55);
+  text-shadow: 0 2px 16px rgba(4, 6, 14, 0.7);
 }
 
 .xmas-intro__actions {
@@ -50,7 +50,8 @@
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--xmas-snow-faint);
+  color: rgba(244, 247, 251, 0.62);
+  text-shadow: 0 1px 10px rgba(4, 6, 14, 0.6);
 }
 
 .xmas-intro__note {
@@ -58,8 +59,8 @@
   font-family: var(--xmas-font-display);
   font-style: italic;
   font-size: clamp(0.9rem, 1.7vw, 1.02rem);
-  color: rgba(255, 231, 194, 0.82);
-  text-shadow: 0 1px 12px rgba(4, 6, 14, 0.55);
+  color: rgba(255, 231, 194, 0.92);
+  text-shadow: 0 2px 14px rgba(4, 6, 14, 0.7);
 }
 
 @media (min-width: 900px) {
@@ -95,7 +96,37 @@
     padding-bottom: max(48px, env(safe-area-inset-bottom));
   }
 
+  .xmas-intro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 10, 22, 0.08) 0%,
+        rgba(6, 10, 22, 0.18) 28%,
+        rgba(6, 10, 22, 0.62) 58%,
+        rgba(6, 10, 22, 0.82) 100%
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .xmas-intro__content {
+    position: relative;
+    z-index: 1;
+  }
+
   .xmas-intro__phrase {
     font-size: clamp(2.1rem, 9.6vw, 3.2rem);
+    text-shadow: 0 4px 28px rgba(4, 6, 14, 0.75);
+  }
+
+  .xmas-intro__subtitle {
+    color: rgba(244, 247, 251, 0.92);
+  }
+
+  .xmas-intro__hint {
+    color: rgba(244, 247, 251, 0.72);
   }
 }
