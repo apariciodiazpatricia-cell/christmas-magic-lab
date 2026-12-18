@@ -1,13 +1,14 @@
 ﻿/**
- * Soft ambient Christmas music (Web Audio API, no external audio files).
+ * Cheerful Christmas music (Web Audio API, no external audio files).
  *
- * A tiny music-box melody plays only after a user gesture (browser
- * autoplay policy). The tone is intentionally gentle: sine bells with a
- * slow attack/decay, low master volume and a light echo. Everything is
- * disposed on stop() so there are no leaks.
+ * A bright music-box rendition of "Jingle Bells" (public domain) plays
+ * only after a user gesture (browser autoplay policy). The tone stays
+ * pleasant: sine bells with a light shimmer and soft echo, at a modest
+ * volume. Everything is disposed on stop() so there are no leaks.
  */
 
 const NOTE_FREQUENCIES = {
+  B3: 246.94,
   C4: 261.63,
   D4: 293.66,
   E4: 329.63,
@@ -23,71 +24,73 @@ const NOTE_FREQUENCIES = {
   A5: 880.0,
   B5: 987.77,
   C6: 1046.5,
+  D6: 1174.66,
+  E6: 1318.51,
   REST: 0,
 }
 
-// A slow, gentle music-box melody (3/4 feel, ~72 BPM).
-// [note, beats] — rests give the melody room to breathe.
+// "Jingle Bells" chorus (public domain) — cheerful, bright, recognizable.
+// [note, beats] at 126 BPM (1 beat = one quarter note).
 const MELODY = [
+  // Jingle bells, jingle bells, jingle all the way
   ['E5', 1],
-  ['G5', 1],
-  ['C6', 2],
-  ['G5', 1],
   ['E5', 1],
-  ['G5', 2],
-  ['REST', 1],
-  ['D5', 1],
-  ['F5', 1],
-  ['A5', 2],
-  ['F5', 1],
-  ['D5', 1],
-  ['F5', 2],
-  ['REST', 1],
-  ['C5', 1],
-  ['E5', 1],
-  ['G5', 2],
-  ['E5', 1],
-  ['C5', 1],
   ['E5', 2],
-  ['REST', 1],
-  ['D5', 1],
-  ['F5', 1],
-  ['G5', 2],
-  ['B4', 1],
-  ['D5', 1],
-  ['C5', 3],
-  ['REST', 1],
-  ['G4', 1],
-  ['C5', 1],
-  ['E5', 2],
-  ['D5', 1],
-  ['C5', 1],
-  ['A4', 2],
-  ['REST', 1],
-  ['A4', 1],
-  ['C5', 1],
-  ['F5', 2],
   ['E5', 1],
-  ['D5', 1],
-  ['G5', 2],
-  ['REST', 1],
+  ['E5', 1],
+  ['E5', 2],
   ['E5', 1],
   ['G5', 1],
-  ['C6', 2],
-  ['A5', 1],
+  ['C5', 1.5],
+  ['D5', 0.5],
+  ['E5', 4],
+  // Oh what fun it is to ride in a one-horse open sleigh, hey!
   ['F5', 1],
+  ['F5', 1],
+  ['F5', 1.5],
+  ['F5', 0.5],
+  ['F5', 1],
+  ['E5', 1],
+  ['E5', 1],
+  ['E5', 0.5],
+  ['E5', 0.5],
+  ['E5', 1],
+  ['D5', 1],
+  ['D5', 1],
+  ['E5', 1],
+  ['D5', 2],
   ['G5', 2],
-  ['REST', 1],
+  // Jingle bells, jingle bells, jingle all the way
+  ['E5', 1],
+  ['E5', 1],
+  ['E5', 2],
+  ['E5', 1],
+  ['E5', 1],
+  ['E5', 2],
+  ['E5', 1],
+  ['G5', 1],
+  ['C5', 1.5],
+  ['D5', 0.5],
+  ['E5', 4],
+  // Oh what fun it is to ride in a one-horse open sleigh
+  ['F5', 1],
+  ['F5', 1],
+  ['F5', 1.5],
+  ['F5', 0.5],
+  ['F5', 1],
+  ['E5', 1],
+  ['E5', 1],
+  ['E5', 0.5],
+  ['E5', 0.5],
+  ['G5', 1],
+  ['G5', 1],
   ['F5', 1],
   ['D5', 1],
-  ['B4', 2],
-  ['D5', 1],
-  ['B4', 1],
-  ['C5', 3],
-  ['REST', 3],
+  ['C5', 4],
+  ['REST', 2],
 ]
 
-const BPM = 72
+const BPM = 126
 const BEAT_SECONDS = 60 / BPM
 const LOOKAHEAD_MS = 25
 const SCHEDULE_AHEAD = 0.2
@@ -109,17 +112,17 @@ function ensureContext() {
   audioContext = new Ctx()
 
   masterGain = audioContext.createGain()
-  masterGain.gain.value = 0.11
+  masterGain.gain.value = 0.1
 
   // Soft echo to give the bells some space.
   delayNode = audioContext.createDelay(1.0)
-  delayNode.delayTime.value = 0.32
+  delayNode.delayTime.value = 0.28
   feedbackGain = audioContext.createGain()
-  feedbackGain.gain.value = 0.22
+  feedbackGain.gain.value = 0.18
 
   const delayFilter = audioContext.createBiquadFilter()
   delayFilter.type = 'lowpass'
-  delayFilter.frequency.value = 2200
+  delayFilter.frequency.value = 2600
 
   masterGain.connect(audioContext.destination)
   masterGain.connect(delayNode)
@@ -144,28 +147,22 @@ function scheduleNote(note, startTime, durationBeats) {
   osc.type = 'sine'
   osc.frequency.setValueAtTime(frequency, startTime)
 
-  // A quiet overtone for a music-box shimmer.
+  // A quiet overtone for a bright music-box shimmer.
   const overtone = audioContext.createOscillator()
   const overtoneGain = audioContext.createGain()
   overtone.type = 'triangle'
   overtone.frequency.setValueAtTime(frequency * 2, startTime)
 
-  const attack = 0.015
-  const release = Math.min(duration * 1.6, 1.8)
-  const peak = 0.55
+  const attack = 0.012
+  const release = Math.min(duration * 1.4, 1.4)
+  const peak = 0.58
   gain.gain.setValueAtTime(0.0001, startTime)
   gain.gain.exponentialRampToValueAtTime(peak, startTime + attack)
   gain.gain.exponentialRampToValueAtTime(0.0001, startTime + release)
 
   overtoneGain.gain.setValueAtTime(0.0001, startTime)
-  overtoneGain.gain.exponentialRampToValueAtTime(
-    peak * 0.12,
-    startTime + attack,
-  )
-  overtoneGain.gain.exponentialRampToValueAtTime(
-    0.0001,
-    startTime + release * 0.7,
-  )
+  overtoneGain.gain.exponentialRampToValueAtTime(peak * 0.16, startTime + attack)
+  overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + release * 0.7)
 
   osc.connect(gain)
   overtone.connect(overtoneGain)
