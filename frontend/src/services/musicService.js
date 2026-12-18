@@ -1,13 +1,4 @@
-﻿/**
- * Cheerful Christmas music (Web Audio API, no external audio files).
- *
- * A bright music-box rendition of "Jingle Bells" (public domain) plays
- * only after a user gesture (browser autoplay policy). The tone stays
- * pleasant: sine bells with a light shimmer and soft echo, at a modest
- * volume. Everything is disposed on stop() so there are no leaks.
- */
-
-const NOTE_FREQUENCIES = {
+﻿const NOTE_FREQUENCIES = {
   B3: 246.94,
   C4: 261.63,
   D4: 293.66,
@@ -29,10 +20,7 @@ const NOTE_FREQUENCIES = {
   REST: 0,
 }
 
-// "Jingle Bells" chorus (public domain) — cheerful, bright, recognizable.
-// [note, beats] at 126 BPM (1 beat = one quarter note).
 const MELODY = [
-  // Jingle bells, jingle bells, jingle all the way
   ['E5', 1],
   ['E5', 1],
   ['E5', 2],
@@ -44,7 +32,7 @@ const MELODY = [
   ['C5', 1.5],
   ['D5', 0.5],
   ['E5', 4],
-  // Oh what fun it is to ride in a one-horse open sleigh, hey!
+
   ['F5', 1],
   ['F5', 1],
   ['F5', 1.5],
@@ -60,7 +48,7 @@ const MELODY = [
   ['E5', 1],
   ['D5', 2],
   ['G5', 2],
-  // Jingle bells, jingle bells, jingle all the way
+
   ['E5', 1],
   ['E5', 1],
   ['E5', 2],
@@ -72,7 +60,7 @@ const MELODY = [
   ['C5', 1.5],
   ['D5', 0.5],
   ['E5', 4],
-  // Oh what fun it is to ride in a one-horse open sleigh
+
   ['F5', 1],
   ['F5', 1],
   ['F5', 1.5],
@@ -114,7 +102,6 @@ function ensureContext() {
   masterGain = audioContext.createGain()
   masterGain.gain.value = 0.1
 
-  // Soft echo to give the bells some space.
   delayNode = audioContext.createDelay(1.0)
   delayNode.delayTime.value = 0.28
   feedbackGain = audioContext.createGain()
@@ -141,13 +128,11 @@ function scheduleNote(note, startTime, durationBeats) {
     return duration
   }
 
-  // Main bell tone.
   const osc = audioContext.createOscillator()
   const gain = audioContext.createGain()
   osc.type = 'sine'
   osc.frequency.setValueAtTime(frequency, startTime)
 
-  // A quiet overtone for a bright music-box shimmer.
   const overtone = audioContext.createOscillator()
   const overtoneGain = audioContext.createGain()
   overtone.type = 'triangle'
@@ -161,8 +146,14 @@ function scheduleNote(note, startTime, durationBeats) {
   gain.gain.exponentialRampToValueAtTime(0.0001, startTime + release)
 
   overtoneGain.gain.setValueAtTime(0.0001, startTime)
-  overtoneGain.gain.exponentialRampToValueAtTime(peak * 0.16, startTime + attack)
-  overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + release * 0.7)
+  overtoneGain.gain.exponentialRampToValueAtTime(
+    peak * 0.16,
+    startTime + attack,
+  )
+  overtoneGain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    startTime + release * 0.7,
+  )
 
   osc.connect(gain)
   overtone.connect(overtoneGain)
@@ -212,7 +203,6 @@ function pause() {
     intervalId = null
   }
   if (audioContext && audioContext.state === 'running') {
-    // Suspend to fully silence and save CPU.
     audioContext.suspend().catch(() => {})
   }
 }
@@ -235,7 +225,6 @@ function isEnabled() {
   return enabled
 }
 
-// Pause when the tab is hidden, resume when it returns (if enabled).
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
     if (!audioContext) return
@@ -249,7 +238,6 @@ if (typeof document !== 'undefined') {
         audioContext.suspend().catch(() => {})
       }
     } else if (enabled && !playing) {
-      // Resume only if the user had music enabled.
       audioContext
         .resume()
         .then(() => {

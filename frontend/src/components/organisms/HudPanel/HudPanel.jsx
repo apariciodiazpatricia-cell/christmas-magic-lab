@@ -21,11 +21,6 @@ const layer = {
   exit: { opacity: 0, y: 8, transition: { duration: 0.4 } },
 }
 
-/**
- * Scene 2 — persistent HUD: brand, secret counter, effect toggles and
- * the path to the message. Bars are click-through so dragging the camera
- * over empty areas still works.
- */
 export function HudPanel({
   onShake,
   onReadMessage,
@@ -37,9 +32,6 @@ export function HudPanel({
   const total = secrets.length
   const complete = discovered.length === total
 
-  // Random seasonal greetings while exploring: a different one every few
-  // seconds, so there is always something new to read. Timers are cleared
-  // on unmount (leak-free, also when the phase changes quickly).
   useEffect(() => {
     const timers = []
     const schedule = (delay) => {

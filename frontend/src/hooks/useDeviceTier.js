@@ -1,10 +1,5 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Classifies the device into a quality tier ('high' | 'medium' | 'low')
- * using signals that correlate with real GPU headroom. The tier drives
- * particle counts, transmission samples, shadows and post-processing.
- */
 export function useDeviceTier() {
   const [tier] = useState(() => {
     if (typeof window === 'undefined') return 'medium'
@@ -31,7 +26,6 @@ export function useDeviceTier() {
   return tier
 }
 
-/** Reactive `prefers-reduced-motion` media query. */
 export function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(() => {
     if (
@@ -53,7 +47,6 @@ export function usePrefersReducedMotion() {
   return reduced
 }
 
-/** True when the browser can create a WebGL2 context at all. */
 export function useWebGLSupport() {
   const [supported] = useState(() => {
     if (typeof window === 'undefined') return false

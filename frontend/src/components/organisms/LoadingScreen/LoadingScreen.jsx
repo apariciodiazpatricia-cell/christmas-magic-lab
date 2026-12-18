@@ -6,14 +6,9 @@ import { sceneConfig } from '../../../config/experienceConfig'
 import { pickRandom } from '../../../utils/random'
 import './LoadingScreen.css'
 
-/**
- * Cinematic loading gate.
- * Progress creeps while the scene boots, only completing once the WebGL
- * canvas reported ready AND the minimum elegant display time elapsed.
- */
 export function LoadingScreen({ ready, onFinish }) {
   const [progress, setProgress] = useState(0)
-  // Rotating status line: a different one on every visit.
+
   const [phrase] = useState(() => pickRandom(loading.phrases))
   const startRef = useRef(0)
   const finishedRef = useRef(false)

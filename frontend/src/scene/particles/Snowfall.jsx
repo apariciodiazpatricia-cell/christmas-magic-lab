@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { effectsBus } from '../../state/effectsBus'
 import { createRandom } from '../../utils/random'
 
-const vertexShader = /* glsl */ `
+const vertexShader = `
   attribute vec3 aData; // x: fall speed, y: phase, z: world size
 
   uniform float uTime;
@@ -48,7 +48,7 @@ const vertexShader = /* glsl */ `
   }
 `
 
-const fragmentShader = /* glsl */ `
+const fragmentShader = `
   uniform vec3 uColor;
   uniform float uOpacity;
 
@@ -62,14 +62,6 @@ const fragmentShader = /* glsl */ `
   }
 `
 
-/**
- * One GPU-driven snowfall system.
- *  - variant "inner": swirling flakes constrained to the glass sphere.
- *    Normal blending keeps the dense volume readable — additive stacking
- *    in the HDR buffer would wash the miniature world out.
- *  - variant "outer": ambient snow across the whole stage
- * The storm uniform (shakes) multiplies speed, sway and size.
- */
 export default function Snowfall({
   variant = 'outer',
   count = 800,
@@ -86,7 +78,6 @@ export default function Snowfall({
 
     for (let i = 0; i < count; i += 1) {
       if (inner) {
-        // Uniform distribution inside a sphere of radius 1.45.
         const radius = 1.45 * Math.cbrt(random())
         const theta = random() * Math.PI * 2
         const phi = Math.acos(2 * random() - 1)
@@ -147,7 +138,7 @@ export default function Snowfall({
     const time = state.clock.elapsedTime
     material.uniforms.uTime.value = reducedMotion ? time * 0.18 : time
     material.uniforms.uStorm.value = effectsBus.storm
-    // Perspective-consistent point size, DPR already baked into the buffer.
+
     material.uniforms.uScale.value =
       gl.domElement.height /
       (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2))

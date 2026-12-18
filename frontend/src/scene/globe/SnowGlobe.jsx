@@ -11,14 +11,6 @@ import Snowfall from '../particles/Snowfall'
 const { radius, center } = sceneConfig.globe
 const GLOBE_HEIGHT = center[1]
 
-/**
- * The snow globe: entrance choreography (scale + spin + descent),
- * idle floating, shake wobble, interior world, inner snowfall,
- * the glass shell and its pedestal.
- *
- * This component is the single writer of `effectsBus.entrance`,
- * consumed by the lights, camera and emissive details.
- */
 export default function SnowGlobe({
   preset,
   reducedMotion = false,
@@ -28,7 +20,6 @@ export default function SnowGlobe({
   const groupRef = useRef(null)
   const timelineRef = useRef({ running: false, elapsed: 0, started: false })
 
-  // Begin the reveal when the loading screen hands over to the intro.
   useEffect(() => {
     if (!active) return
     if (timelineRef.current.started) return
@@ -62,17 +53,14 @@ export default function SnowGlobe({
     const eased = easeOutBack(entrance)
     const time = state.clock.elapsedTime
 
-    // Scale-in with a subtle overshoot, plus a settling spin.
     const scale = 0.3 + 0.7 * eased
     group.scale.setScalar(scale)
     group.rotation.y = (1 - easeOutCubic(entrance)) * 1.35
 
-    // Descent into place, then a gentle idle float.
     const bob =
       reducedMotion || entrance < 1 ? 0 : Math.sin(time * 0.65) * 0.035
     group.position.y = center[1] + (1 - easeOutCubic(entrance)) * 0.7 + bob
 
-    // Shake wobble (storm) — decays automatically in the EffectDriver.
     const storm = effectsBus.storm
     if (storm > 0.001) {
       group.rotation.z = Math.sin(time * 26) * 0.05 * storm
@@ -89,7 +77,6 @@ export default function SnowGlobe({
 
   return (
     <group ref={groupRef} position={center}>
-      {/* Warm light living inside the glass (ramps with the entrance). */}
       <InnerLight active={active} />
 
       <InteriorWorld preset={preset} />
@@ -133,7 +120,6 @@ function InnerLight({ active }) {
         decay={2}
         color="#ffd9a0"
       />
-      {/* Small warm accent that lifts the gifts and the snow dome. */}
       <pointLight
         ref={giftRef}
         position={[0.35, -0.45, 0.55]}

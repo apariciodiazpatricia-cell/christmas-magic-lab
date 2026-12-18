@@ -1,18 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-/**
- * Optional "shake the phone" interaction.
- * - Android browsers expose devicemotion directly.
- * - iOS requires an explicit permission request from a user gesture.
- * Everything degrades gracefully: unsupported devices simply use the
- * on-screen "Agitar la bola" button.
- *
- * Permission states: 'unsupported' | 'needsPermission' | 'granted' | 'denied'
- */
 export function useDeviceShake(onShake) {
-  // iOS exposes requestPermission(), Android grants implicitly; either way
-  // the capability can be read safely during the first render (client-only
-  // app), so no effect is needed and the permission flow stays gesture-safe.
   const [permission, setPermission] = useState(() => {
     if (
       typeof window === 'undefined' ||

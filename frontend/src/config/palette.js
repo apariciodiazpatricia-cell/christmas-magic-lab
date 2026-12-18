@@ -1,8 +1,3 @@
-/**
- * Brand and scene palette.
- * Consumed by the WebGL scene and mirrored as CSS custom properties in
- * src/styles/index.css so both layers always tell the same color story.
- */
 export const palette = {
   nightInk: '#04060e',
   midnight: '#070d1c',
@@ -18,10 +13,6 @@ export const palette = {
   lavender: '#a78bfa',
 }
 
-/**
- * Christmas tree bulbs borrow the brand accents so the scene feels
- * festive without ever going childish.
- */
 export const treeBulbColors = [
   palette.gold,
   palette.champagne,

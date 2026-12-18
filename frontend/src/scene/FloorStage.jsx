@@ -1,11 +1,6 @@
 import * as THREE from 'three'
 import { MeshReflectorMaterial } from '@react-three/drei'
 
-/**
- * Dark stage floor: a wide disc that fades into the fog, optionally a
- * real planar reflection (high tier only) so the globe glows on the ground,
- * plus a faint golden pool of light under the pedestal.
- */
 export default function FloorStage({ shadows = false, reflector = false }) {
   return (
     <group>
@@ -35,7 +30,6 @@ export default function FloorStage({ shadows = false, reflector = false }) {
         )}
       </mesh>
 
-      {/* Warm halo where the pedestal meets the floor. */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
         <circleGeometry args={[3.6, 48]} />
         <meshBasicMaterial

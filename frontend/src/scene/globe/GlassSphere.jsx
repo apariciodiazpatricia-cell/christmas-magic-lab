@@ -4,7 +4,7 @@ import { MeshTransmissionMaterial } from '@react-three/drei'
 import * as THREE from 'three'
 import { effectsBus } from '../../state/effectsBus'
 
-const rimVertexShader = /* glsl */ `
+const rimVertexShader = `
   varying vec3 vNormal;
   varying vec3 vView;
 
@@ -16,7 +16,7 @@ const rimVertexShader = /* glsl */ `
   }
 `
 
-const rimFragmentShader = /* glsl */ `
+const rimFragmentShader = `
   uniform vec3 uColor;
   uniform float uIntensity;
   uniform float uStorm;
@@ -32,10 +32,6 @@ const rimFragmentShader = /* glsl */ `
   }
 `
 
-/**
- * Cinematic rim light hugging the silhouette of the glass.
- * Pure fresnel shader, additive — cheap and extremely effective.
- */
 function RimGlow({ radius }) {
   const material = useMemo(
     () =>
@@ -66,27 +62,16 @@ function RimGlow({ radius }) {
   )
 }
 
-/**
- * The glass sphere itself: physically-based refraction with chromatic
- * aberration, quality-scaled (samples / resolution / backside pass).
- * Its raycast is disabled so clicks travel straight to the treasures
- * inside; an empty click shakes the globe instead.
- */
 export default function GlassSphere({ radius, transmission }) {
   return (
     <group>
       <mesh raycast={() => null}>
         <sphereGeometry args={[radius, 64, 64]} />
         <MeshTransmissionMaterial
-          // three's built-in transmission sampler: renders the opaque
-          // scene once per frame at the viewport's aspect ratio. Snow
-          // (transparent) stays out of that buffer and is drawn directly
-          // over the glass afterwards — round flakes, correct depth.
           transmissionSampler
           transmission={1}
           thickness={0.14}
-          // Slightly softened so the studio lightformers read as gentle
-          // reflections instead of hard-edged floating cards.
+
           roughness={0.075}
           ior={1.22}
           chromaticAberration={0.04}
@@ -101,10 +86,7 @@ export default function GlassSphere({ radius, transmission }) {
           clearcoat={1}
           clearcoatRoughness={0.15}
           envMapIntensity={1.1}
-          // The shell must not occlude the transparent particles: flakes
-          // are drawn right after the glass with a real depth test against
-          // the opaque interior, so they stay crisp instead of being
-          // resampled from the low-res transmission buffer.
+
           depthWrite={false}
         />
       </mesh>

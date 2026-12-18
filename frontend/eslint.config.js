@@ -31,10 +31,7 @@ export default defineConfig(
     },
     rules: {
       'react/prop-types': 'off',
-      // React Three Fiber replaces DOM intrinsics with three.js objects
-      // (<mesh>, <points>, <meshStandardMaterial>…) and their props are
-      // scene-graph properties (position, args, castShadow…). This rule
-      // validates them against the HTML spec, which does not apply here.
+
       'react/no-unknown-property': 'off',
       'react-refresh/only-export-components': [
         'warn',
@@ -43,11 +40,6 @@ export default defineConfig(
     },
   },
   {
-    // The scene layer mutates the three.js graph inside useFrame by
-    // contract (materials, uniforms, camera, typed arrays) — that is the
-    // canonical R3F animation loop. React-Compiler immutability rules
-    // assume an immutable render output and cannot model it, so they are
-    // scoped off below `src/scene/`.
     files: ['src/scene/**/*.jsx'],
     rules: {
       'react-hooks/immutability': 'off',

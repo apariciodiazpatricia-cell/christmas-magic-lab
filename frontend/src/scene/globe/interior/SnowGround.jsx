@@ -1,10 +1,4 @@
-/**
- * Snow floor of the miniature world: a flattened dome whose rim meets
- * the inner wall of the glass sphere exactly (no gaps, no poke-through).
- * Flakes that fall below this surface are naturally occluded by it.
- */
 export default function SnowGround() {
-  // Sphere cross-section at y = -0.95 with R = 1.6 is r = 1.287…
   const RIM_RADIUS = 1.287
   const RIM_Y = -0.95
   const FLATTEN = 0.45

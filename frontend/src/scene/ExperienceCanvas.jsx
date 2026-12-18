@@ -21,7 +21,6 @@ import MagicDust from './particles/MagicDust'
 import SparkBurst from './particles/SparkBurst'
 import PostEffects from './effects/PostEffects'
 
-/** Single writer for the per-frame decay of transient effects. */
 function EffectDriver() {
   useFrame((_, delta) => {
     decayEffects(Math.min(delta, 0.1), sceneConfig.timings.stormDecay)
@@ -29,14 +28,6 @@ function EffectDriver() {
   return null
 }
 
-/**
- * The postprocessing composer forces `gl.autoClear = false` while it is
- * mounted, but drei's transmission buffers render through plain
- * `renderer.render()` calls that rely on autoClear — without it they
- * accumulate every frame and the globe fills with white trails.
- * Runs first in the frame (priority −50); fullscreen-quad passes are
- * unaffected by clearing since they cover every pixel anyway.
- */
 function AutoClearKeeper() {
   const gl = useThree((state) => state.gl)
   useFrame(() => {
@@ -45,10 +36,6 @@ function AutoClearKeeper() {
   return null
 }
 
-/**
- * Root of the 3D experience: quality-gated Canvas, scene composition,
- * pause-when-hidden, pointer bookkeeping and context-loss recovery.
- */
 export default function ExperienceCanvas({
   tier,
   reducedMotion,
@@ -88,7 +75,7 @@ export default function ExperienceCanvas({
   const handlePointerMissed = useCallback(() => {
     if (hasPointerDragged()) return
     if (getExperienceState().phase !== 'explore') return
-    // An empty click anywhere in the scene shakes the globe.
+
     triggerStorm(1)
   }, [])
 
@@ -125,7 +112,6 @@ export default function ExperienceCanvas({
           active={phase !== 'loading'}
         />
 
-        {/* A playful Santa sleigh circles the globe when snow is turned off. */}
         <SantaSleigh
           active={!toggles.snow && phase !== 'loading' && phase !== 'intro'}
           reducedMotion={reducedMotion}
@@ -140,7 +126,6 @@ export default function ExperienceCanvas({
 
         <MagicDust count={preset.dust} />
 
-        {/* Two alternating pools so burst FX can overlap. */}
         <SparkBurst poolIndex={0} />
         <SparkBurst poolIndex={1} />
 

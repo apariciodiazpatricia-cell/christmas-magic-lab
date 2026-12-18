@@ -4,7 +4,6 @@ import * as THREE from 'three'
 import { palette } from '../../config/palette'
 import { effectsBus } from '../../state/effectsBus'
 
-/** Elegant tapered profile for the pedestal (radius, height). */
 const PROFILE = [
   [0.001, 0],
   [0.98, 0],
@@ -21,7 +20,7 @@ const PROFILE = [
   [0.001, 0.62],
 ]
 
-const techVertexShader = /* glsl */ `
+const techVertexShader = `
   varying vec2 vUv;
 
   void main() {
@@ -30,7 +29,7 @@ const techVertexShader = /* glsl */ `
   }
 `
 
-const techFragmentShader = /* glsl */ `
+const techFragmentShader = `
   uniform float uTime;
   uniform float uIntensity;
   uniform vec3 uColor;
@@ -47,12 +46,6 @@ const techFragmentShader = /* glsl */ `
   }
 `
 
-/**
- * Pedestal: dark brushed metal, champagne gold seam, an animated
- * dashed "tech" ring and a row of status LEDs that borrow the brand
- * palette. Sits exactly at world floor level (group is offset by the
- * globe centre height).
- */
 export default function GlobeBase({ offset }) {
   const latheGeometry = useMemo(() => {
     const points = PROFILE.map(
@@ -110,7 +103,6 @@ export default function GlobeBase({ offset }) {
         />
       </mesh>
 
-      {/* Champagne seam */}
       <mesh position={[0, 0.09, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.112, 0.014, 10, 128]} />
         <meshStandardMaterial
@@ -122,7 +114,6 @@ export default function GlobeBase({ offset }) {
         />
       </mesh>
 
-      {/* Animated tech ring */}
       <mesh
         position={[0, 0.5, 0]}
         rotation={[Math.PI / 2, 0, 0]}
@@ -131,7 +122,6 @@ export default function GlobeBase({ offset }) {
         <torusGeometry args={[0.938, 0.008, 8, 180]} />
       </mesh>
 
-      {/* Status LEDs */}
       {ledAngles.map((angle, index) => {
         const radius = 1.09
         return (

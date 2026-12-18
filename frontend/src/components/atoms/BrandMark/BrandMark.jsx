@@ -1,9 +1,6 @@
 import Icon from '../Icon/Icon'
 import './BrandMark.css'
 
-/**
- * Minimal wordmark used in the HUD and the loading screen.
- */
 export function BrandMark({ size = 'normal' }) {
   return (
     <div className={`xmas-brand xmas-brand--${size}`}>

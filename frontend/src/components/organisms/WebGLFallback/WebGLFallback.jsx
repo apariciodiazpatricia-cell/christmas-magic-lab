@@ -3,7 +3,6 @@ import BrandMark from '../../atoms/BrandMark/BrandMark'
 import { fallback } from '../../../config/copy'
 import './WebGLFallback.css'
 
-/** Deterministic snowflakes for the CSS-only fallback scene. */
 const FLAKES = Array.from({ length: 22 }, (_, index) => ({
   left: `${(index * 37 + 11) % 100}%`,
   size: 3 + (index % 4) * 2,
@@ -12,10 +11,6 @@ const FLAKES = Array.from({ length: 22 }, (_, index) => ({
   opacity: 0.35 + (index % 5) * 0.13,
 }))
 
-/**
- * Graceful degradation: no WebGL (or a lost context) still renders a
- * complete, elegant greeting — message included — instead of a blank page.
- */
 export function WebGLFallback({ contextLost = false }) {
   return (
     <div className="xmas-fallback">

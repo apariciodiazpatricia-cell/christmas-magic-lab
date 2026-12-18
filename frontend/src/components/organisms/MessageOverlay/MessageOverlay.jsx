@@ -20,9 +20,6 @@ const item = {
   exit: { opacity: 0, y: -10, transition: { duration: 0.4 } },
 }
 
-/**
- * Scene 3 — the thank-you message, revealed after the secrets (or on demand).
- */
 export function MessageOverlay({ onFinish, onBack }) {
   return (
     <motion.div

@@ -19,11 +19,6 @@ import { triggerStorm } from './state/effectsBus'
 import { musicService } from './services/musicService'
 import { hud } from './config/copy'
 
-/**
- * Application shell.
- * Owns the phase machine (loading → intro → explore → message → final),
- * the WebGL support check and every DOM layer over the 3D canvas.
- */
 export default function App() {
   const supported = useWebGLSupport()
   const reducedMotion = usePrefersReducedMotion()
@@ -37,7 +32,6 @@ export default function App() {
     [],
   )
   const handleStart = useCallback(() => {
-    // Start the music on this user gesture (autoplay policy requires it).
     experienceActions.setMusicEnabled(true)
     musicService.play()
     experienceActions.setPhase('explore')

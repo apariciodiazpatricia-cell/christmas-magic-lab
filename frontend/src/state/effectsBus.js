@@ -1,18 +1,10 @@
-/**
- * Mutable, per-frame effects bus.
- * Values that change every frame (storm intensity, entrance progress,
- * queued particle bursts) live here instead of React state to avoid
- * re-rendering the component tree at 60 fps.
- */
-
 export const effectsBus = {
-  /** 0..1+ snowstorm intensity; decays over time after each shake */
   storm: 0,
-  /** 0..1 globe entrance progress (spectacular reveal on load) */
+
   entrance: 0,
-  /** 0..1 extra frenzy on the tree lights after a click */
+
   lightFrenzy: 0,
-  /** pending particle bursts: { origin: [x, y, z], color, id } */
+
   burstQueue: [],
   burstSeq: 0,
 }
@@ -33,7 +25,6 @@ export function emitBurst(origin, color) {
   })
 }
 
-/** Consumers take bursts assigned to their pool (even/odd alternation). */
 export function drainBursts(poolIndex) {
   if (effectsBus.burstQueue.length === 0) return []
   const taken = []

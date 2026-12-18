@@ -1,22 +1,10 @@
-/**
- * Single source of truth for scene metrics, camera framing, timings
- * and per-device quality presets.
- */
-
-/**
- * Quality tiers are picked by `useDeviceTier` and consumed everywhere
- * that costs performance: pixel ratio, shadows, particle counts,
- * transmission samples and post-processing.
- */
 export const qualityPresets = {
   high: {
     dpr: [1, 2],
     antialias: true,
     shadows: true,
     reflector: true,
-    // `samples` drives drei's shader taps; resolution/backside are gone —
-    // transmissionSampler hands the buffer to three.js, which renders the
-    // opaque scene at full viewport aspect (no square-buffer artifacts).
+
     transmission: { samples: 6 },
     innerSnow: 1500,
     outerSnow: 2600,
@@ -63,13 +51,13 @@ export const sceneConfig = {
     minPolarAngle: 0.6,
     maxPolarAngle: 1.78,
     autoRotateSpeed: 0.35,
-    // Portrait screens need a wider field of view to keep the globe framed.
+
     portraitFov: 46,
   },
   globe: {
     radius: 1.6,
     center: [0, 1.85, 0],
-    // Inner radius available for the miniature world (glass thickness margin).
+
     innerRadius: 1.47,
   },
   fog: {

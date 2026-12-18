@@ -19,7 +19,7 @@
   font-size: clamp(2.4rem, 7.4vw, 4.6rem);
   color: var(--xmas-snow);
   text-wrap: balance;
-  /* On portrait layouts the phrase overlaps the globe: keep it crisp. */
+
   text-shadow: 0 6px 34px rgba(4, 6, 14, 0.55);
 }
 
@@ -53,7 +53,6 @@
   color: var(--xmas-snow-faint);
 }
 
-/* Soft postcard-style annotation: the finale changes on every visit. */
 .xmas-intro__note {
   margin: 0;
   font-family: var(--xmas-font-display);
@@ -63,7 +62,6 @@
   text-shadow: 0 1px 12px rgba(4, 6, 14, 0.55);
 }
 
-/* On wide screens the copy sits beside the globe (reference layout). */
 @media (min-width: 900px) {
   .xmas-intro {
     justify-content: center;
@@ -91,7 +89,6 @@
   }
 }
 
-/* Portrait phones: copy anchored low, globe stays visible above. */
 @media (max-width: 899px) {
   .xmas-intro {
     justify-content: flex-end;

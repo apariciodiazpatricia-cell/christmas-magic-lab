@@ -7,14 +7,6 @@ import {
 } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 
-/**
- * Cinematic finishing pass. The composer forces the renderer's own tone
- * mapping off while mounted, so ACES runs as an explicit effect here.
- * EffectPass sorts convolution effects first, so Bloom sees linear HDR:
- * its threshold is tuned to that domain (night snow ≈ 1.2, speculars ≥ 2).
- * Then a vignette concentrates attention and a whisper of film grain.
- * Toggled live from the HUD ("Brillo") and skipped on the low tier.
- */
 export default function PostEffects({ enabled = true, glow = true }) {
   if (!enabled) return null
 

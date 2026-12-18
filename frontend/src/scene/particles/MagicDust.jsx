@@ -1,9 +1,5 @@
 import { Sparkles } from '@react-three/drei'
 
-/**
- * Ambient golden/blue motes drifting around the globe —
- * drei's Sparkles are a single cheap draw call per layer.
- */
 export default function MagicDust({ count = 40 }) {
   return (
     <group>

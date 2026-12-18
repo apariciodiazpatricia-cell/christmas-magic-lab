@@ -2,11 +2,6 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { effectsBus } from '../state/effectsBus'
 
-/**
- * Exterior lighting: a warm champagne key, a cool blue fill and a rim.
- * Intensities ramp with the globe entrance so the reveal feels staged.
- * (Physically-based units: spot/point intensities are in candela.)
- */
 export default function LightingRig({ shadows = false }) {
   const keyRef = useRef(null)
   const rimRef = useRef(null)
@@ -36,14 +31,12 @@ export default function LightingRig({ shadows = false }) {
         shadow-normalBias={0.02}
       />
 
-      {/* Cool fill from the left keeps the glass edges crisp. */}
       <directionalLight
         position={[-6.5, 4, -2.5]}
         intensity={0.6}
         color="#4a90e2"
       />
 
-      {/* Rim behind the globe separates it from the night sky. */}
       <pointLight
         ref={rimRef}
         position={[-1.6, 3.4, -5.4]}

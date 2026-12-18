@@ -2,16 +2,10 @@ import { useCallback, useEffect, useState } from 'react'
 import { useDiscoverSecret } from './useDiscoverSecret'
 import { hasPointerDragged } from '../state/pointerTracker'
 
-/**
- * Shared behaviour for every clickable object inside the globe:
- * - click (only when it was a click, not a camera drag) → visual FX + discovery
- * - hover → pointer cursor + `hovered` flag for local visual feedback
- */
 export function useInteractiveObject(secret, onActivate) {
   const [hovered, setHovered] = useState(false)
   const discover = useDiscoverSecret()
 
-  // Never leave a pointer cursor behind if the object unmounts while hovered.
   useEffect(
     () => () => {
       document.body.style.cursor = ''

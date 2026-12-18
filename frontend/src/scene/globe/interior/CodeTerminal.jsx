@@ -6,7 +6,7 @@ import { emitBurst } from '../../../state/effectsBus'
 import useInteractiveObject from '../../../hooks/useInteractiveObject'
 import { approach } from '../../../utils/math'
 
-const screenVertexShader = /* glsl */ `
+const screenVertexShader = `
   varying vec2 vUv;
 
   void main() {
@@ -15,7 +15,7 @@ const screenVertexShader = /* glsl */ `
   }
 `
 
-const screenFragmentShader = /* glsl */ `
+const screenFragmentShader = `
   uniform float uTime;
   uniform float uFlash;
 
@@ -73,11 +73,6 @@ const screenFragmentShader = /* glsl */ `
   }
 `
 
-/**
- * A tiny floating terminal — the third secret. Its screen runs a real
- * shader that scrolls pseudo-code (no fonts, no textures): the
- * programming reference the brief asked for, rendered natively.
- */
 export default function CodeTerminal({ position, rotation = [0, -0.3, 0] }) {
   const flashRef = useRef(0)
   const groupRef = useRef(null)
@@ -117,13 +112,11 @@ export default function CodeTerminal({ position, rotation = [0, -0.3, 0] }) {
 
   return (
     <group ref={groupRef} position={position} rotation={rotation} {...handlers}>
-      {/* Body */}
       <mesh castShadow>
         <boxGeometry args={[0.5, 0.36, 0.06]} />
         <meshStandardMaterial color="#0a0f1c" metalness={0.6} roughness={0.4} />
       </mesh>
 
-      {/* Gold frame line */}
       <mesh position={[0, 0, 0.032]}>
         <planeGeometry args={[0.47, 0.32]} />
         <meshStandardMaterial
@@ -135,12 +128,10 @@ export default function CodeTerminal({ position, rotation = [0, -0.3, 0] }) {
         />
       </mesh>
 
-      {/* Live screen */}
       <mesh position={[0, 0, 0.0345]} material={material}>
         <planeGeometry args={[0.44, 0.28]} />
       </mesh>
 
-      {/* Stand */}
       <mesh position={[0, -0.23, -0.02]} castShadow>
         <boxGeometry args={[0.18, 0.1, 0.05]} />
         <meshStandardMaterial

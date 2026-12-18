@@ -1,16 +1,8 @@
 import { Environment, Lightformer } from '@react-three/drei'
 
-/**
- * Procedural studio reflections.
- * Instead of downloading an HDR map (external resource that could
- * disappear), the environment is rendered once from four lightformers:
- * warm strip on the right, cool panel on the left, soft ceiling and a
- * back panel — this is what gives the glass and the metal their life.
- */
 export default function EnvironmentStudio({ resolution = 128 }) {
   return (
     <Environment resolution={resolution} frames={1} background={false}>
-      {/* Back panel (faces +z, i.e. the globe) */}
       <Lightformer
         form="rect"
         intensity={1.4}
@@ -19,7 +11,6 @@ export default function EnvironmentStudio({ resolution = 128 }) {
         scale={[10, 6, 1]}
       />
 
-      {/* Warm strip on the right (rotated to face the centre) */}
       <Lightformer
         form="rect"
         intensity={2.6}
@@ -29,7 +20,6 @@ export default function EnvironmentStudio({ resolution = 128 }) {
         scale={[7, 3.4, 1]}
       />
 
-      {/* Cool panel on the left */}
       <Lightformer
         form="rect"
         intensity={1.6}
@@ -39,7 +29,6 @@ export default function EnvironmentStudio({ resolution = 128 }) {
         scale={[6, 3, 1]}
       />
 
-      {/* Soft ceiling */}
       <Lightformer
         form="circle"
         intensity={1.8}
@@ -49,7 +38,6 @@ export default function EnvironmentStudio({ resolution = 128 }) {
         scale={[6, 6, 1]}
       />
 
-      {/* Faint emerald accent from below-front for a touch of magic */}
       <Lightformer
         form="ring"
         intensity={0.9}

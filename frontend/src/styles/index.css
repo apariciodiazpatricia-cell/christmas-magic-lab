@@ -1,10 +1,4 @@
-/* ------------------------------------------------------------------
-   Christmas Magic Lab — design tokens & base styles
-   Fonts are bundled locally (fontsource): no runtime CDNs.
-   ------------------------------------------------------------------ */
-
 :root {
-  /* Palette */
   --xmas-ink: #04060e;
   --xmas-midnight: #070d1c;
   --xmas-horizon: #0a1224;
@@ -19,24 +13,20 @@
   --xmas-coral: #ff6b6b;
   --xmas-lavender: #a78bfa;
 
-  /* Typography */
   --xmas-font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --xmas-font-ui:
     'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Surfaces */
   --xmas-glass-bg: rgba(8, 15, 31, 0.62);
   --xmas-glass-border: rgba(255, 217, 160, 0.16);
   --xmas-glass-highlight: rgba(255, 255, 255, 0.06);
   --xmas-shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.5);
 
-  /* Shape & motion */
   --xmas-radius-pill: 999px;
   --xmas-radius-card: 26px;
   --xmas-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
   --xmas-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Layer scale */
   --xmas-z-canvas: 0;
   --xmas-z-hud: 10;
   --xmas-z-toast: 30;
@@ -69,7 +59,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Aurora backdrop visible while the WebGL canvas boots. */
+
   background:
     radial-gradient(
       1200px 720px at 78% 16%,
@@ -110,7 +100,6 @@ a {
   border-radius: 6px;
 }
 
-/* Visually hidden, still announced by screen readers. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -123,7 +112,6 @@ a {
   border: 0;
 }
 
-/* Respect the reduced-motion preference for CSS-driven animation. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

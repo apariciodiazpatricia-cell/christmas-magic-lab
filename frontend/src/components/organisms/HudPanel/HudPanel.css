@@ -111,7 +111,6 @@
   background: rgba(255, 217, 160, 0.08);
 }
 
-/* Hover only on real pointers — prevents "stuck pressed" on touch. */
 @media (hover: hover) and (pointer: fine) {
   .xmas-hud__action:hover {
     transform: translateY(-1px);
@@ -133,7 +132,6 @@
   outline-offset: 3px;
 }
 
-/* All five secrets found: gently invite to read the message. */
 .xmas-hud__message--pulse {
   animation: xmas-message-pulse 2.2s var(--xmas-ease-soft) infinite;
 }

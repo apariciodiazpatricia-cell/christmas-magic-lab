@@ -11,7 +11,6 @@ import {
 } from '../../../services/shareService'
 import './FinalOverlay.css'
 
-/** Hand-placed golden motes — deterministic, no random re-renders. */
 const DUST = [
   { left: '8%', top: '22%', size: 5, delay: 0, duration: 7.5 },
   { left: '18%', top: '68%', size: 3, delay: 1.4, duration: 9 },
@@ -41,12 +40,7 @@ const item = {
   exit: { opacity: 0, y: -12, transition: { duration: 0.45 } },
 }
 
-/**
- * Scene 4 — the final greeting: the headline moment of the experience,
- * with a working share/copy-link action so it can travel by URL.
- */
 export function FinalOverlay({ onRestart, onExplore }) {
-  // Every visit gets a different wish + dedication from the pools.
   const [wish] = useState(() => pickRandom(finale.wishes))
   const [dedication] = useState(() => pickRandom(finale.dedications))
 

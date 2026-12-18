@@ -1,9 +1,5 @@
 import './ToggleChip.css'
 
-/**
- * Glass pill toggle used for the in-scene effects
- * (snow, auto-rotation, glow). Reports its state via aria-pressed.
- */
 export function ToggleChip({
   icon,
   label,

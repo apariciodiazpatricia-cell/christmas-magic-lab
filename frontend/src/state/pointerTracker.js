@@ -1,8 +1,3 @@
-/**
- * Pointer bookkeeping shared by the canvas and the DOM overlays.
- * Lets us tell a click apart from a camera drag before reacting to it.
- */
-
 const tracker = { downX: 0, downY: 0, moved: false }
 
 const DRAG_THRESHOLD = 8
@@ -30,7 +25,6 @@ export function bindPointerTracking(element) {
   }
 }
 
-/** True when the last press turned into a drag (camera movement). */
 export function hasPointerDragged() {
   return tracker.moved
 }

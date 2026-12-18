@@ -9,14 +9,6 @@ import { effectsBus } from '../state/effectsBus'
 const GLOBE_CENTER = new THREE.Vector3(...sceneConfig.globe.center)
 const BASE_TARGET = new THREE.Vector3(...sceneConfig.camera.target)
 
-/**
- * Cinematic camera:
- *  - loading/intro: slow orbital drift while the globe materialises
- *    (framed off-centre so the copy and the sphere never fight)
- *  - explore: a single eased push-in transition, then damped OrbitControls
- *  - message/final: controls stay put behind the overlays
- * The same component re-centres the framing when returning to the intro.
- */
 export default function CameraRig({ phase, reducedMotion, autoRotate }) {
   const controlsRef = useRef(null)
   const { camera, size } = useThree()
@@ -32,7 +24,6 @@ export default function CameraRig({ phase, reducedMotion, autoRotate }) {
   const isDriftPhase = phase === 'loading' || phase === 'intro'
   const portrait = size.width / size.height < 0.85
 
-  // Portrait screens need a wider field of view to keep the globe framed.
   useEffect(() => {
     camera.fov = portrait
       ? sceneConfig.camera.portraitFov
@@ -42,14 +33,11 @@ export default function CameraRig({ phase, reducedMotion, autoRotate }) {
 
   const introTarget = useRef(new THREE.Vector3())
 
-  // Phase changes drive the mode machine (refs only — React state stays
-  // out of the camera pipeline; see useFrame for the controls hand-off).
   useEffect(() => {
     const transition = transitionRef.current
 
     if (isDriftPhase) {
       if (modeRef.current !== 'drift') {
-        // Back to the intro framing (restart): eased flight home.
         transition.progress = 0
         transition.fromPos.copy(camera.position)
         transition.fromTarget.copy(
@@ -71,7 +59,6 @@ export default function CameraRig({ phase, reducedMotion, autoRotate }) {
       transition.fromTarget.copy(introTarget.current)
       transition.toTarget.copy(BASE_TARGET)
 
-      // Continue from the current angles, pushing in for the reveal.
       const offset = new THREE.Vector3().subVectors(
         camera.position,
         GLOBE_CENTER,
@@ -91,7 +78,6 @@ export default function CameraRig({ phase, reducedMotion, autoRotate }) {
 
       modeRef.current = 'transitionToOrbit'
     }
-    // Any other transition (message → explore, final → …) keeps the orbit.
   }, [phase, isDriftPhase, camera, portrait, reducedMotion])
 
   useFrame((state, delta) => {
@@ -107,9 +93,6 @@ export default function CameraRig({ phase, reducedMotion, autoRotate }) {
       camera.position.copy(position)
       camera.lookAt(target)
       if (controls) {
-        // Park the controls (three's update() respects `enabled`), but keep
-        // their target glued to the cinematic framing so the hand-off is
-        // seamless: enabling from here is a no-op for the camera.
         controls.enabled = false
         controls.target.copy(target)
       }
@@ -137,8 +120,6 @@ export default function CameraRig({ phase, reducedMotion, autoRotate }) {
 
       if (transition.progress >= 1) {
         if (mode === 'transitionToOrbit') {
-          // Hand over to OrbitControls: target already matches, so the
-          // first update() reads our exact final position. No snap.
           modeRef.current = 'orbit'
           if (controls) controls.enabled = true
         } else {
@@ -148,7 +129,6 @@ export default function CameraRig({ phase, reducedMotion, autoRotate }) {
       return
     }
 
-    // mode === 'orbit': OrbitControls owns the camera from here.
     if (controls) controls.enabled = true
   }, -1)
 
@@ -172,15 +152,12 @@ export default function CameraRig({ phase, reducedMotion, autoRotate }) {
   )
 }
 
-/** Where the camera looks during the intro (globe pushed off-centre). */
 function computeIntroTarget(portrait) {
   if (portrait) return new THREE.Vector3(0, 0.95, 0)
-  // Negative x: looking left of the globe pushes the sphere to the right
-  // half of the screen, clearing the copy column on the left.
+
   return new THREE.Vector3(-2.1, 1.7, 0)
 }
 
-/** Slow orbital drift around the globe while the intro is on screen. */
 function computeDriftPosition(target, entrance, time, reducedMotion) {
   const angle = reducedMotion ? 0 : Math.sin(time * 0.11) * 0.17
   const radius = lerp(11.6, 9.4, entrance)

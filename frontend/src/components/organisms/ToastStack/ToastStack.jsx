@@ -7,9 +7,6 @@ import {
 } from '../../../state/experienceStore'
 import './ToastStack.css'
 
-/**
- * One note; owns its own dismissal timer so nothing leaks.
- */
 function ToastItem({ toast }) {
   useEffect(() => {
     const timer = window.setTimeout(
@@ -34,9 +31,6 @@ function ToastItem({ toast }) {
   )
 }
 
-/**
- * Transient secret notes, stacked above the HUD, announced politely.
- */
 export function ToastStack() {
   const { toasts } = useExperience()
 

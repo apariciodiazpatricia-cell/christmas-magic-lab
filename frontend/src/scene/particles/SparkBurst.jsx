@@ -6,7 +6,7 @@ import { drainBursts } from '../../state/effectsBus'
 const PARTICLES = 130
 const LIFE = 1.5
 
-const vertexShader = /* glsl */ `
+const vertexShader = `
   attribute vec3 aVel;
   attribute float aBirth;
 
@@ -37,7 +37,7 @@ const vertexShader = /* glsl */ `
   }
 `
 
-const fragmentShader = /* glsl */ `
+const fragmentShader = `
   uniform vec3 uColor;
 
   varying float vFade;
@@ -51,11 +51,6 @@ const fragmentShader = /* glsl */ `
   }
 `
 
-/**
- * Spark burst pool. Two instances alternate (even/odd burst ids) so two
- * surprises can overlap without cutting each other short. Bursts travel
- * entirely on the GPU: one attribute write per event, zero re-renders.
- */
 export default function SparkBurst({ poolIndex = 0 }) {
   const { camera, gl } = useThree()
 
@@ -111,7 +106,6 @@ export default function SparkBurst({ poolIndex = 0 }) {
     const bursts = drainBursts(poolIndex)
     if (bursts.length === 0) return
 
-    // The newest burst of this pool wins the pool.
     const burst = bursts[bursts.length - 1]
     material.uniforms.uColor.value.set(burst.color)
 
@@ -121,7 +115,6 @@ export default function SparkBurst({ poolIndex = 0 }) {
       positions[offset + 1] = burst.origin[1] + (Math.random() - 0.5) * 0.12
       positions[offset + 2] = burst.origin[2] + (Math.random() - 0.5) * 0.12
 
-      // Outward, slightly upward bias for a celebratory feel.
       const theta = Math.random() * Math.PI * 2
       const phi = Math.acos(2 * Math.random() - 1)
       const speed = 0.5 + Math.random() * 1.1

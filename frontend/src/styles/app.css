@@ -1,7 +1,3 @@
-/* ------------------------------------------------------------------
-   App shell: canvas layer + shared overlay scaffolding
-   ------------------------------------------------------------------ */
-
 .xmas-app {
   position: relative;
   width: 100%;
@@ -21,7 +17,6 @@
   touch-action: none;
 }
 
-/* Shared full-screen layer used by every phase overlay. */
 .xmas-overlay {
   position: fixed;
   inset: 0;
@@ -35,7 +30,6 @@
   padding-bottom: max(clamp(20px, 5vw, 64px), env(safe-area-inset-bottom));
 }
 
-/* Click-through layer: pointer events only on the interactive children. */
 .xmas-overlay--passive {
   pointer-events: none;
 }
@@ -62,7 +56,6 @@
   overflow-y: auto;
 }
 
-/* Shared kicker (small letterspaced eyebrow text). */
 .xmas-kicker {
   margin: 0;
   font-size: clamp(0.66rem, 1.4vw, 0.78rem);
@@ -70,11 +63,10 @@
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--xmas-champagne);
-  /* Keeps the gold readable when the copy floats over the snow globe. */
+
   text-shadow: 0 1px 12px rgba(4, 6, 14, 0.65);
 }
 
-/* Shared serif display style. */
 .xmas-display {
   font-family: var(--xmas-font-display);
   font-weight: 300;
@@ -82,7 +74,6 @@
   letter-spacing: 0.01em;
 }
 
-/* Thin golden rule with a diamond, used as a section ornament. */
 .xmas-ornament {
   display: flex;
   align-items: center;

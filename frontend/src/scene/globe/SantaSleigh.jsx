@@ -2,19 +2,12 @@
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
-/**
- * A small stylized Santa on a sleigh that circles the snow globe when
- * the snowfall is turned off, plus a few gifts resting around the base.
- * Built from simple primitives (no external models) so it stays
- * lightweight and self-contained.
- */
 export default function SantaSleigh({ active = false, reducedMotion = false }) {
   const rootRef = useRef(null)
   const sleighRef = useRef(null)
   const appearRef = useRef(0)
   const angleRef = useRef(0)
 
-  // Gifts on the sleigh.
   const sleighGifts = useMemo(
     () => [
       {
@@ -39,7 +32,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
     [],
   )
 
-  // Gifts placed around the crystal ball on the floor.
   const floorGifts = useMemo(
     () => [
       {
@@ -86,7 +78,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
     const sleigh = sleighRef.current
     if (!root || !sleigh) return
 
-    // Smooth appear/disappear.
     const target = active ? 1 : 0
     appearRef.current = THREE.MathUtils.damp(
       appearRef.current,
@@ -100,7 +91,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
 
     if (!active && t <= 0.01) return
 
-    // Orbit around the globe center.
     const speed = reducedMotion ? 0.18 : 0.45
     angleRef.current += delta * speed
     const angle = angleRef.current
@@ -108,19 +98,16 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
     const y = 1.95 + Math.sin(angle * 1.6) * 0.08
     sleigh.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius)
 
-    // Face the direction of travel (tangent to the circle).
     const ahead = angle + 0.12
     const aheadY = 1.95 + Math.sin(ahead * 1.6) * 0.08
     sleigh.lookAt(Math.cos(ahead) * radius, aheadY, Math.sin(ahead) * radius)
-    // lookAt points local -z toward target; our sleigh front is +x.
+
     sleigh.rotateY(-Math.PI / 2)
   })
 
   return (
     <group ref={rootRef} visible={false}>
-      {/* Orbiting Santa sleigh */}
       <group ref={sleighRef}>
-        {/* Sleigh body */}
         <mesh position={[0, 0, 0]} castShadow>
           <boxGeometry args={[0.95, 0.28, 0.55]} />
           <meshStandardMaterial
@@ -154,7 +141,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
           />
         </mesh>
 
-        {/* Gold trim */}
         <mesh position={[0, 0.18, 0.285]}>
           <boxGeometry args={[0.98, 0.05, 0.02]} />
           <meshStandardMaterial
@@ -176,7 +162,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
           />
         </mesh>
 
-        {/* Runners */}
         {[-0.2, 0.2].map((z) => (
           <group key={z} position={[0, -0.22, z]}>
             <mesh rotation={[0, 0, Math.PI / 2]}>
@@ -214,7 +199,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
           </group>
         ))}
 
-        {/* Santa */}
         <mesh position={[0.12, 0.42, 0]} castShadow>
           <coneGeometry args={[0.24, 0.42, 16]} />
           <meshStandardMaterial color="#d94141" roughness={0.55} />
@@ -276,7 +260,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
           <meshStandardMaterial color="#f5f1ea" roughness={0.9} />
         </mesh>
 
-        {/* Gift sack */}
         <mesh position={[-0.28, 0.38, 0]} castShadow>
           <sphereGeometry args={[0.26, 16, 16]} />
           <meshStandardMaterial color="#8b5a3c" roughness={0.85} />
@@ -286,7 +269,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
           <meshStandardMaterial color="#8b5a3c" roughness={0.85} />
         </mesh>
 
-        {/* Gifts on sleigh */}
         {sleighGifts.map((gift, index) => (
           <group key={index} position={gift.position}>
             <mesh castShadow>
@@ -328,7 +310,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
           </group>
         ))}
 
-        {/* Sparkles */}
         <mesh position={[0.75, 0.5, 0.1]}>
           <sphereGeometry args={[0.03, 8, 8]} />
           <meshStandardMaterial
@@ -347,7 +328,6 @@ export default function SantaSleigh({ active = false, reducedMotion = false }) {
         </mesh>
       </group>
 
-      {/* Gifts around the crystal ball */}
       {floorGifts.map((gift, index) => (
         <group key={index} position={gift.position} rotation={[0, gift.rot, 0]}>
           <mesh castShadow>

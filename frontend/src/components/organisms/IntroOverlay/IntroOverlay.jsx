@@ -24,10 +24,6 @@ const item = {
   exit: { opacity: 0, y: -14, transition: { duration: 0.45 } },
 }
 
-/**
- * Scene 1 — introduction: the phrase, the invitation, the hint.
- * The layer is click-through so the globe keeps breathing underneath.
- */
 export function IntroOverlay({ onStart }) {
   return (
     <motion.div

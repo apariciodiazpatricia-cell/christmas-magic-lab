@@ -6,7 +6,6 @@ import { emitBurst, effectsBus } from '../../../state/effectsBus'
 import useInteractiveObject from '../../../hooks/useInteractiveObject'
 import { approach } from '../../../utils/math'
 
-/** Node positions: main line plus a branch — a tiny commit graph. */
 const NODES = [
   { position: [0, 0, 0], color: '#ffd166', emissive: 1.3 },
   { position: [0.3, 0.05, 0.03], color: '#00b894', emissive: 1.3 },
@@ -22,7 +21,6 @@ const EDGES = [
 
 const UP = new THREE.Vector3(0, 1, 0)
 
-/** Builds a cylinder transform that connects two local points. */
 function segmentTransform(from, to) {
   const start = new THREE.Vector3(...from)
   const end = new THREE.Vector3(...to)
@@ -42,10 +40,6 @@ function segmentTransform(from, to) {
   }
 }
 
-/**
- * Fourth secret: a floating git commit graph. Nodes bob gently;
- * clicking pulses the whole branch and sprays sparks.
- */
 export default function GitConstellation({ position }) {
   const spikeRef = useRef(0)
   const groupRef = useRef(null)
@@ -75,14 +69,12 @@ export default function GitConstellation({ position }) {
     spikeRef.current = Math.max(0, spikeRef.current - delta * 1.4)
     const entrance = 0.35 + 0.65 * effectsBus.entrance
 
-    // Gentle independent bob per node.
     nodeRefs.current.forEach((node, index) => {
       if (!node) return
       node.position.y =
         NODES[index].position[1] + Math.sin(time * 1.3 + index * 1.7) * 0.03
     })
 
-    // Emissive pulse, amplified right after a click.
     nodeMaterials.current.forEach((material, index) => {
       if (!material) return
       material.emissiveIntensity =
@@ -101,7 +93,6 @@ export default function GitConstellation({ position }) {
 
   return (
     <group ref={groupRef} position={position} {...handlers}>
-      {/* Commit nodes */}
       {NODES.map((node, index) => (
         <mesh
           key={index}
@@ -125,7 +116,6 @@ export default function GitConstellation({ position }) {
         </mesh>
       ))}
 
-      {/* Edges between commits */}
       {edges.map((edge) => (
         <mesh
           key={`${edge.from}-${edge.to}`}

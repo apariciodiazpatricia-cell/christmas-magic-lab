@@ -1,9 +1,5 @@
 import './ActionButton.css'
 
-/**
- * Primary / ghost pill button shared by every overlay.
- * Real <button> element with visible focus ring for keyboard users.
- */
 export function ActionButton({
   children,
   variant = 'primary',

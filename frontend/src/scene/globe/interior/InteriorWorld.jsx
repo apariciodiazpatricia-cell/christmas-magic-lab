@@ -6,12 +6,6 @@ import CodeTerminal from './CodeTerminal'
 import GitConstellation from './GitConstellation'
 import CodeBrackets from './CodeBrackets'
 
-/**
- * Everything that lives inside the glass, in local globe coordinates
- * (origin = sphere centre). Layout is deliberate: the tree anchors the
- * centre-left, gifts in the foreground, the terminal on the right and
- * the git graph floating high on the left.
- */
 export default function InteriorWorld({ preset }) {
   return (
     <group>

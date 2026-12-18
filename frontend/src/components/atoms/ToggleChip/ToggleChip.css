@@ -26,7 +26,6 @@
   display: inline-flex;
 }
 
-/* Status dot: the main ON/OFF indicator (avoids a "pressed button" look). */
 .xmas-chip__dot {
   width: 6px;
   height: 6px;
@@ -38,7 +37,6 @@
     box-shadow 0.25s var(--xmas-ease-soft);
 }
 
-/* ON: lit dot + warm border. Background stays glassy (not "pushed in"). */
 .xmas-chip--active {
   color: var(--xmas-snow-dim);
   border-color: rgba(255, 217, 160, 0.38);
@@ -50,7 +48,6 @@
   box-shadow: 0 0 10px rgba(255, 209, 102, 0.9);
 }
 
-/* Hover only on real pointers — prevents "stuck pressed" on touch. */
 @media (hover: hover) and (pointer: fine) {
   .xmas-chip:hover {
     transform: translateY(-1px);

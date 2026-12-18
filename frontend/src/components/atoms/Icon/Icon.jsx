@@ -1,7 +1,3 @@
-/**
- * Inline SVG icon set — zero network requests, crisp at any size.
- * Stroke-based line art keeps the premium, editorial look of the UI.
- */
 const glyphs = {
   snow: (
     <>

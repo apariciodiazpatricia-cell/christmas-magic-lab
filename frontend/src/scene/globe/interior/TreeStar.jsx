@@ -10,7 +10,6 @@ import {
 import useInteractiveObject from '../../../hooks/useInteractiveObject'
 import { approach } from '../../../utils/math'
 
-/** Five-point star outline, extruded with a soft bevel. */
 function createStarGeometry() {
   const shape = new THREE.Shape()
   const points = 5
@@ -38,10 +37,6 @@ function createStarGeometry() {
   return geometry
 }
 
-/**
- * The tree topper — first discoverable secret. Pulsing golden light,
- * slow rotation, and a satisfying pop when clicked.
- */
 export default function TreeStar({ position }) {
   const spikeRef = useRef(0)
   const meshRef = useRef(null)
@@ -77,7 +72,7 @@ export default function TreeStar({ position }) {
       Math.sin(time * 1.8) * 0.25 +
       effectsBus.lightFrenzy * 1.1 +
       spikeRef.current * 1.6
-    // ×2 lifts the star into the bloom's linear threshold so it halos.
+
     material.emissiveIntensity = pulse * 2 * effectsBus.entrance
 
     if (meshRef.current) {

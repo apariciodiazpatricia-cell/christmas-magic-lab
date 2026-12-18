@@ -12,7 +12,6 @@ import useInteractiveObject from '../../../hooks/useInteractiveObject'
 import { approach } from '../../../utils/math'
 import { createRandom } from '../../../utils/random'
 
-/** Stacked cone tiers (radius, height, base height above the trunk). */
 const TIERS = [
   { radius: 0.46, height: 0.56, base: 0.16 },
   { radius: 0.35, height: 0.48, base: 0.45 },
@@ -22,7 +21,7 @@ const TIERS = [
 
 const TIER_COLORS = ['#0d5b45', '#0f6a4f', '#117a5b', '#0e5f48']
 
-const bulbVertexShader = /* glsl */ `
+const bulbVertexShader = `
   attribute vec3 aColor;
   attribute vec3 aData; // x: phase, y: twinkle speed, z: world size
 
@@ -45,7 +44,7 @@ const bulbVertexShader = /* glsl */ `
   }
 `
 
-const bulbFragmentShader = /* glsl */ `
+const bulbFragmentShader = `
   varying vec3 vColor;
   varying float vAlpha;
 
@@ -57,11 +56,6 @@ const bulbFragmentShader = /* glsl */ `
   }
 `
 
-/**
- * The Christmas tree: four emerald cone tiers, a trunk and a swarm of
- * twinkling bulbs (one GPU draw call). Clicking it is a secret: the
- * lights go into a frenzy and sparks fly.
- */
 export default function ChristmasTree({ position, bulbs = 44 }) {
   const { hovered, handlers } = useInteractiveObject(
     secretById.tree,
@@ -136,14 +130,12 @@ export default function ChristmasTree({ position, bulbs = 44 }) {
       state.gl.domElement.height /
       (2 * Math.tan(THREE.MathUtils.degToRad(state.camera.fov) / 2))
 
-    // Hover feedback: a confident, damped scale-up.
     if (groupRef.current) {
       const target = hovered ? 1.045 : 1
       const next = approach(groupRef.current.scale.x, target, 10, delta)
       groupRef.current.scale.setScalar(next)
     }
 
-    // Tiers pick up a faint inner glow while hovered.
     for (const material of tierRefs.current) {
       if (!material) continue
       material.emissiveIntensity = approach(
@@ -157,13 +149,11 @@ export default function ChristmasTree({ position, bulbs = 44 }) {
 
   return (
     <group ref={groupRef} position={position} {...handlers}>
-      {/* Trunk */}
       <mesh position={[0, 0.1, 0]} castShadow>
         <cylinderGeometry args={[0.05, 0.065, 0.2, 12]} />
         <meshStandardMaterial color="#3d2b1f" roughness={0.85} />
       </mesh>
 
-      {/* Foliage tiers */}
       {TIERS.map((tier, index) => (
         <mesh
           key={tier.base}
@@ -184,7 +174,6 @@ export default function ChristmasTree({ position, bulbs = 44 }) {
         </mesh>
       ))}
 
-      {/* Twinkling bulbs (single draw call) */}
       <points
         geometry={bulbData}
         material={bulbMaterial}

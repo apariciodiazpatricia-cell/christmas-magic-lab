@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { palette } from '../config/palette'
 
-const vertexShader = /* glsl */ `
+const vertexShader = `
   varying vec3 vDir;
 
   void main() {
@@ -12,7 +12,7 @@ const vertexShader = /* glsl */ `
   }
 `
 
-const fragmentShader = /* glsl */ `
+const fragmentShader = `
   uniform float uTime;
   uniform vec3 uZenith;
   uniform vec3 uHorizon;
@@ -55,11 +55,6 @@ const fragmentShader = /* glsl */ `
   }
 `
 
-/**
- * Gradient night sky with breathing auroras. Rendered as an inverted
- * sphere so the whole scene (glass included) has something rich to
- * refract and reflect — with zero external textures.
- */
 export default function SkyDome({ reducedMotion = false }) {
   const material = useMemo(
     () =>

@@ -78,7 +78,6 @@
   color: var(--xmas-champagne);
 }
 
-/* Handwritten-feeling postscript about the rotating wish. */
 .xmas-final__postscript {
   margin: 0;
   font-family: var(--xmas-font-display);

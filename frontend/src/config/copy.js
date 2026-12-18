@@ -1,12 +1,7 @@
-/**
- * Every user-facing string of the experience lives here (in Spanish),
- * so copy can be refined without touching component logic.
- */
-
 export const loading = {
   title: 'Christmas Magic Lab',
   status: 'Preparando la magia…',
-  /** One of these is shown at random on every visit. */
+
   phrases: [
     'Preparando la magia…',
     'Encendiendo las luces del árbol…',
@@ -27,7 +22,7 @@ export const intro = {
     'He metido en esta esfera de cristal todo lo que no me cabía en un mensaje.',
   cta: 'Descubrir la magia',
   hint: 'Arrastra para girar · Pellizca para acercarte · Toca para agitar',
-  // Small annotation: visitors should know the finale changes every time.
+
   note: 'Cada visita trae un deseo navideño distinto: ábrela otra vez y descúbrelo.',
 }
 
@@ -85,7 +80,6 @@ export const secrets = [
   },
 ]
 
-/** Fast lookup for the 3D objects that reference their secret by id. */
 export const secretById = Object.fromEntries(
   secrets.map((secret) => [secret.id, secret]),
 )
@@ -106,10 +100,7 @@ export const message = {
 
 export const finale = {
   title: 'Feliz Navidad',
-  /**
-   * A random wish + dedication are picked every time the finale is shown,
-   * so the greeting feels personal on each visit and each share.
-   */
+
   wishes: [
     'Que el próximo año venga cargado de nuevos proyectos, ideas que nos ilusionen y muchas cosas bonitas por construir.',
     'Que esta Navidad traiga calma, abrazos y esa alegría sencilla que no necesita motivos.',
@@ -148,7 +139,6 @@ export const finale = {
   },
 }
 
-/** Short seasonal greetings shown at random while exploring the globe. */
 export const greetings = [
   'Que la nieve traiga sueños cumplidos',
   'Un copo de nieve, un deseo bueno',
